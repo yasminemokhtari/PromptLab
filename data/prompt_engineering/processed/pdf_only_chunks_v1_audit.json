@@ -1,0 +1,16 @@
+{
+  "schema_version": "pdf_only_v1",
+  "total_chunks": 72,
+  "languages": {
+    "fr": 53,
+    "en": 19
+  },
+  "sources": {
+    "Chapitre_4_Art_du_Prompt_Engineering_Cours_Complet.pdf": 53,
+    "Chapter 4 Prompt Engineering.pdf": 19
+  },
+  "source_types": {
+    "pdf": 72
+  },
+  "validation": "PASSED"
+}

@@ -1,0 +1,25 @@
+# Secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+
+# Environments
+venv/
+.venv/
+env/
+
+# macOS and IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Model caches
+.cache/
+.huggingface/
