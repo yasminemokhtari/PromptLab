@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F4F8FF">
+
+    <title>PromptLab | Master the Art of Prompt Engineering</title>
+
+    <meta name="description" content="An interactive learning platform to master Prompt Engineering with AI-powered guidance.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <a href="index.html" class="brand">
+                <div class="brand-icon" aria-hidden="true">P</div>
+                <span>Prompt<span class="brand-highlight">Lab</span></span>
+            </a>
+
+            <div class="sidebar-section">
+                <p class="sidebar-label">WORKSPACE</p>
+
+                <nav class="navigation">
+                    <a href="#dashboard" class="nav-item active">
+                        <span>◈</span> Dashboard
+                    </a>
+
+                    <a href="pages/learning-paths.html" class="nav-item">
+                        <span>▤</span> Learning Paths
+                    </a>
+
+                    <a href="pages/playground.html" class="nav-item">
+                        <span>⌘</span> Prompt Playground
+                    </a>
+
+                    <a href="pages/practice.html" class="nav-item">
+                        <span>◉</span> Practice & Quizzes
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-section">
+                <p class="sidebar-label">YOUR SPACE</p>
+
+                <nav class="navigation">
+                    <a href="pages/nova.html" class="nav-item">
+                        <span>✳</span> Ask Nova
+                    </a>
+
+                    <a href="pages/progress.html" class="nav-item">
+                        <span>↗</span> My Progress
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-status">
+                    <span class="status-dot"></span>
+                    AI Learning Environment
+                </div>
+
+                <div class="profile">
+                    <div class="profile-avatar">Y</div>
+                    <div>
+                        <strong>Learner</strong>
+                        <small>Personal Workspace</small>
+                    </div>
+                    <span class="profile-menu">···</span>
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content" id="dashboard">
+
+            <header class="topbar">
+                <div>
+                    <p class="breadcrumb">WORKSPACE / <span>DASHBOARD</span></p>
+                </div>
+
+                <div class="topbar-right">
+                    <span class="system-status">
+                        <span class="status-dot"></span>
+                        System Online
+                    </span>
+
+                    <button class="icon-button" aria-label="Notifications">♧</button>
+                </div>
+            </header>
+
+            <section class="welcome-section">
+
+                <div class="welcome-content">
+                    <div class="eyebrow">
+                        <span class="eyebrow-dot"></span>
+                        YOUR AI LEARNING JOURNEY STARTS HERE
+                    </div>
+
+                    <h1>Think better.<br>
+                        <span>Prompt smarter.</span>
+                    </h1>
+
+                    <p class="welcome-description">
+                        Transform the way you communicate with AI.
+                        Explore, experiment and master the art of
+                        Prompt Engineering.
+                    </p>
+
+                    <div class="welcome-actions">
+                        <a href="pages/learning-paths.html" class="primary-button">
+                            Explore learning paths <span>↗</span>
+                        </a>
+
+                        <a href="pages/playground.html" class="secondary-button">
+                            Try Prompt Playground
+                        </a>
+                    </div>
+                </div>
+
+                <div class="welcome-visual">
+                    <div class="visual-orbit orbit-one"></div>
+                    <div class="visual-orbit orbit-two"></div>
+
+                    <div class="visual-core">
+                        <div class="core-symbol">P</div>
+                        <div class="core-glow"></div>
+                    </div>
+
+                    <div class="floating-tag tag-top">
+                        <span>✳</span> AI POWERED
+                    </div>
+
+                    <div class="floating-tag tag-bottom">
+                        <span class="status-dot"></span> LEARNING ACTIVE
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- STATISTICS -->
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-icon">▤</div>
+                    <p>COURSE PROGRESS</p>
+                    <h2>0<span>%</span></h2>
+                    <small>Ready to begin</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">◈</div>
+                    <p>LESSONS COMPLETED</p>
+                    <h2>0</h2>
+                    <small>Start your first lesson</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">✳</div>
+                    <p>PROMPTS CREATED</p>
+                    <h2>0</h2>
+                    <small>Experiment with AI</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">⌁</div>
+                    <p>LEARNING STREAK</p>
+                    <h2>0 <span>days</span></h2>
+                    <small>Build your consistency</small>
+                </article>
+
+            </section>
+
+            <!-- LEARNING PATHS -->
+            <section class="learning-section" id="learning">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="section-eyebrow">YOUR LEARNING JOURNEY</p>
+                        <h2>Choose your path<span>.</span></h2>
+                        <p class="section-description">
+                            Build your skills step by step.
+                        </p>
+                    </div>
+
+                    <a href="pages/learning-paths.html" class="text-link">
+                        View all paths ↗
+                    </a>
+                </div>
+
+                <div class="paths-grid">
+
+                    <article class="path-card beginner">
+                        <div class="path-top">
+                            <span class="level-tag">LEVEL 01</span>
+                            <span class="path-symbol">◌</span>
+                        </div>
+
+                        <h3>Beginner</h3>
+
+                        <p>
+                            Discover how AI understands instructions
+                            and learn to write your first effective prompts.
+                        </p>
+
+                        <div class="path-footer">
+                            <span>Start from the basics</span>
+                            <a href="pages/lessons.html?level=beginner" aria-label="Beginner path">↗</a>
+                        </div>
+                    </article>
+
+                    <article class="path-card intermediate">
+                        <div class="path-top">
+                            <span class="level-tag">LEVEL 02</span>
+                            <span class="path-symbol">◈</span>
+                        </div>
+
+                        <h3>Intermediate</h3>
+
+                        <p>
+                            Explore advanced prompting techniques,
+                            few-shot learning and structured instructions.
+                        </p>
+
+                        <div class="path-footer">
+                            <span>Develop your skills</span>
+                            <a href="pages/lessons.html?level=intermediate" aria-label="Intermediate path">↗</a>
+                        </div>
+                    </article>
+
+                    <article class="path-card advanced">
+                        <div class="path-top">
+                            <span class="level-tag">LEVEL 03</span>
+                            <span class="path-symbol">✳</span>
+                        </div>
+
+                        <h3>Advanced</h3>
+
+                        <p>
+                            Master complex workflows, prompt optimization
+                            and advanced AI interaction strategies.
+                        </p>
+
+                        <div class="path-footer">
+                            <span>Master the techniques</span>
+                            <a href="pages/lessons.html?level=advanced" aria-label="Advanced path">↗</a>
+                        </div>
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- NOVA -->
+            <section class="nova-section" id="nova">
+
+                <div class="nova-avatar">
+                    <div class="nova-avatar-inner">✳</div>
+                </div>
+
+                <div class="nova-content">
+                    <div class="nova-label">
+                        <span class="status-dot"></span>
+                        YOUR AI LEARNING COMPANION
+                    </div>
+
+                    <h2>Meet Nova.</h2>
+
+                    <p>
+                        Your personal AI tutor is here to guide you,
+                        explain difficult concepts and help you
+                        become a better prompt engineer.
+                    </p>
+                </div>
+
+                <a href="pages/nova.html" class="nova-button">
+                    Meet your tutor <span>↗</span>
+                </a>
+
+            </section>
+
+            <footer class="footer">
+                <span>© 2026 PromptLab</span>
+                <span>Designed for curious minds. Powered by AI.</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/navigation.js"></script>
+
+</body>
+</html>

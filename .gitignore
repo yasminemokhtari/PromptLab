@@ -3,23 +3,44 @@
 .env.*
 !.env.example
 .streamlit/secrets.toml
-
 # Python
 __pycache__/
 *.py[cod]
+*.pyo
 *.so
 .pytest_cache/
-
-# Environments
-venv/
+# Virtual environments
 .venv/
+venv/
 env/
 
-# macOS and IDE
+# System files
 .DS_Store
-.vscode/
-.idea/
+Thumbs.db
 
-# Model caches
-.cache/
-.huggingface/
+# Databases and generated data
+*.db
+*.sqlite
+*.sqlite3
+vector_db/
+chroma_db/
+
+# Logs
+*.log
+
+# Backup files
+*.backup
+*.backup_*
+*_backup.py
+*_backup_*.py
+*_backup.js
+*_backup_*.js
+*_backup.html
+*_backup_*.html
+*_backup.css
+*_backup_*.css
+
+# All backup naming patterns
+*_backup.*
+*_backup_*.*
+*.backup*

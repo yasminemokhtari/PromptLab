@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adaptive Practice | PromptLab</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 35px 20px;
+            background: #0b1220;
+            color: #edf3f7;
+            font-family: Arial, sans-serif;
+        }
+        .container { max-width: 850px; margin: auto; }
+        a { color: #8db4ff; text-decoration: none; }
+        .back { display: inline-block; margin-bottom: 28px; }
+        .eyebrow {
+            color: #79a7ff;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        h1 { font-size: clamp(30px, 5vw, 42px); margin: 12px 0; }
+        .subtitle { color: #aab8cc; line-height: 1.7; }
+        .card {
+            margin-top: 28px;
+            padding: 30px;
+            border: 1px solid #263650;
+            border-radius: 18px;
+            background: #121e30;
+        }
+        .meta {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            color: #9fb4d0;
+            font-size: 13px;
+        }
+        .source-label {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        .source-label.ai {
+            color: #c9b5ff;
+            background: #352754;
+            border: 1px solid #7052a8;
+        }
+        .source-label.static {
+            color: #a9c9e8;
+            background: #20364d;
+            border: 1px solid #426789;
+        }
+        .track {
+            height: 7px;
+            margin: 20px 0 28px;
+            background: #263650;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        .fill {
+            height: 100%;
+            width: 0;
+            background: #568cff;
+            transition: width .25s;
+        }
+        h2 { line-height: 1.5; font-size: 22px; }
+        .answers { display: grid; gap: 12px; margin-top: 24px; }
+        .answer {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid #344966;
+            border-radius: 10px;
+            background: #192941;
+            color: #edf3f7;
+            text-align: left;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        .answer:hover:not(:disabled) { border-color: #79a7ff; }
+        .answer:disabled { cursor: default; opacity: .9; }
+        .answer.correct { border-color: #35bd8a; background: #15382f; }
+        .answer.incorrect { border-color: #e47777; background: #40252d; }
+        .feedback {
+            display: none;
+            margin-top: 22px;
+            padding: 17px;
+            border-radius: 10px;
+            background: #192941;
+            line-height: 1.7;
+        }
+        .feedback.show { display: block; }
+        .feedback.good { border-left: 4px solid #35bd8a; }
+        .feedback.bad { border-left: 4px solid #e47777; }
+        .button {
+            margin-top: 22px;
+            padding: 13px 20px;
+            border: 0;
+            border-radius: 9px;
+            background: #3972e8;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .button:disabled { opacity: .5; cursor: not-allowed; }
+        .status { color: #aab8cc; line-height: 1.7; }
+        .mastery { color: #8db4ff; font-weight: bold; }
+                .explanation-panel {
+            margin: 20px 0 24px;
+            padding: 20px;
+            border: 1px solid #344966;
+            border-radius: 12px;
+            background: #192941;
+        }
+
+        .explanation-panel h3 {
+            margin: 0 0 16px;
+            color: #8db4ff;
+            font-size: 16px;
+        }
+
+        .explanation-item {
+            margin-top: 14px;
+            line-height: 1.6;
+        }
+
+        .explanation-item strong {
+            display: block;
+            margin-bottom: 4px;
+            color: #edf3f7;
+            font-size: 13px;
+        }
+
+        .explanation-item p {
+            margin: 0;
+            color: #aab8cc;
+            font-size: 14px;
+        }
+
+        .mastery-details {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            color: #8db4ff;
+            font-size: 13px;
+        }
+        @media(max-width: 600px) {
+            body { padding: 22px 14px; }
+            .card { padding: 21px; }
+        }
+    </style>
+</head>
+<body>
+<main class="container">
+    <a class="back" href="practice.html">← Back to Practice & Quizzes</a>
+
+    <header>
+        <div class="eyebrow">INDIVIDUAL LEARNING</div>
+        <h1>Adaptive Practice</h1>
+        <p class="subtitle">
+            Practice is selected according to your learning progress.
+            Each answer helps PromptLab update your estimated skill mastery.
+        </p>
+    </header>
+
+    <section class="card" id="practice-card">
+        <div class="meta">
+            <span id="skill-label">Preparing your practice...</span>
+            <span id="difficulty-label"></span>
+            <span id="source-label" class="source-label" hidden></span>
+            <span id="counter"></span>
+        </div>
+                <div class="track"><div class="fill" id="progress"></div></div>
+
+        <section class="explanation-panel" id="explanation-panel">
+            <h3>Why this exercise?</h3>
+
+            <div class="explanation-item">
+                <strong>Why this exercise?</strong>
+                <p id="selection-reason"></p>
+            </div>
+
+            <div class="explanation-item">
+                <strong>Your current mastery</strong>
+                <div class="mastery-details">
+                    <span id="mastery-status"></span>
+                    <span id="mastery-value"></span>
+                </div>
+            </div>
+
+            <div class="explanation-item">
+                <strong>Learning objective</strong>
+                <p id="learning-objective"></p>
+            </div>
+
+            <div class="explanation-item">
+                <strong>Next learning goal</strong>
+                <p id="next-goal"></p>
+            </div>
+        </section>
+
+        <h2 id="question">Loading your exercises...</h2>
+        <button class="button" id="hint-button" type="button" hidden>Show hint</button>
+        <div id="hint-text" hidden></div>
+        <div class="answers" id="answers"></div>
+        <div class="feedback" id="feedback" aria-live="polite"></div>
+        <button class="button" id="next" hidden>Next exercise →</button>
+    </section>
+
+    <p class="status" id="status" aria-live="polite"></p>
+</main>
+
+<script>
+const API_URL = "http" + String.fromCharCode(58,47,47) + "127.0.0.1:8000/api";
+
+let learnerId = localStorage.getItem("promptlabLearnerId");
+if (!learnerId) {
+    learnerId = crypto.randomUUID();
+    localStorage.setItem("promptlabLearnerId", learnerId);
+}
+
+let exercises = [];
+let currentIndex = 0;
+let questionStartedAt = 0;
+let submitted = false;
+
+const questionElement = document.getElementById("question");
+const answersElement = document.getElementById("answers");
+const feedbackElement = document.getElementById("feedback");
+const nextButton = document.getElementById("next");
+const statusElement = document.getElementById("status");
+const difficultyElement = document.getElementById("difficulty-label");
+const sourceElement = document.getElementById("source-label");
+const hintButton = document.getElementById("hint-button");
+const hintElement = document.getElementById("hint-text");
+const selectionReasonElement =
+    document.getElementById("selection-reason");
+
+const masteryStatusElement =
+    document.getElementById("mastery-status");
+
+const masteryValueElement =
+    document.getElementById("mastery-value");
+
+const learningObjectiveElement =
+    document.getElementById("learning-objective");
+
+const nextGoalElement =
+    document.getElementById("next-goal");
+
+async function loadExercises() {
+    statusElement.textContent = "Analysing your learning profile...";
+    document.getElementById("question").textContent = "Loading your exercises...";
+    answersElement.innerHTML = "";
+    nextButton.hidden = true;
+
+    try {
+        const response = await fetch(
+            API_URL + "/adaptive/practice?learner_id=" +
+            encodeURIComponent(learnerId)
+        );
+
+        if (!response.ok) throw new Error("Could not load adaptive exercises.");
+
+        const data = await response.json();
+        exercises = data.exercises || [];
+        currentIndex = 0;
+
+        if (!exercises.length) {
+            questionElement.textContent = "Practice set completed";
+            document.getElementById("skill-label").textContent = "Learning progress";
+            document.getElementById("counter").textContent = "";
+            answersElement.innerHTML = "";
+            feedbackElement.className = "feedback show good";
+            feedbackElement.textContent =
+                "There are no additional targeted exercises right now. Continue learning and return after completing more lesson assessments.";
+            statusElement.textContent = "";
+            return;
+        }
+
+        statusElement.textContent = "";
+        showExercise();
+    } catch (error) {
+        questionElement.textContent = "Unable to load Adaptive Practice";
+        statusElement.textContent =
+            error.message + " Make sure the PromptLab backend is running.";
+    }
+}
+
+hintButton.addEventListener("click", () => {
+    const item = exercises[currentIndex];
+    hintElement.textContent = item.hint || "No hint available.";
+    hintElement.hidden = false;
+    hintButton.hidden = true;
+});
+
+function showExercise() {
+    const item = exercises[currentIndex];
+    submitted = false;
+    questionStartedAt = Date.now();
+
+    document.getElementById("skill-label").textContent =
+        item.skill_id.replaceAll("_", " ");
+    document.getElementById("counter").textContent =
+        "Exercise " + (currentIndex + 1) + " / " + exercises.length;
+    document.getElementById("progress").style.width =
+        (currentIndex / exercises.length * 100) + "%";
+
+    questionElement.textContent = item.question;
+        // Explain why this exercise was selected.
+    selectionReasonElement.textContent =
+        item.reason || "This exercise was selected for your practice.";
+
+    masteryStatusElement.textContent =
+        item.mastery_status || "Not assessed yet";
+
+    if (item.observations > 0) {
+        masteryValueElement.textContent =
+            Number(item.mastery).toFixed(1) + "% · " +
+            item.observations + " recorded answers";
+    } else {
+        masteryValueElement.textContent =
+            "No recorded answers yet";
+    }
+
+    learningObjectiveElement.textContent =
+        item.learning_objective || "Develop this skill through practice.";
+
+    nextGoalElement.textContent =
+        item.next_goal || "Continue practising to improve your understanding.";
+    difficultyElement.textContent =
+        item.difficulty ? item.difficulty.toUpperCase() : "";
+
+    sourceElement.hidden = false;
+    sourceElement.className = "source-label";
+
+    if (item.source === "ai") {
+        sourceElement.textContent = "AI GENERATED";
+        sourceElement.classList.add("ai");
+    } else {
+        sourceElement.textContent = "STATIC BANK";
+        sourceElement.classList.add("static");
+    }
+
+    hintElement.textContent = "";
+    hintElement.hidden = true;
+    hintButton.hidden = !item.hint;
+    answersElement.innerHTML = "";
+    feedbackElement.className = "feedback";
+    feedbackElement.textContent = "";
+    nextButton.hidden = true;
+
+    item.options.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.className = "answer";
+        button.textContent = option;
+        button.addEventListener("click", () => submitAnswer(index));
+        answersElement.appendChild(button);
+    });
+}
+
+async function submitAnswer(selectedAnswer) {
+    if (submitted) return;
+    submitted = true;
+
+    const item = exercises[currentIndex];
+    const responseTime = Math.max(
+        0,
+        (Date.now() - questionStartedAt) / 1000
+    );
+
+    const buttons = answersElement.querySelectorAll(".answer");
+    buttons.forEach(button => button.disabled = true);
+
+    try {
+        const response = await fetch(
+            API_URL + "/adaptive/practice/answer",
+            {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    learner_id: learnerId,
+                    exercise_id: item.exercise_id,
+                    selected_answer: selectedAnswer,
+                    response_time_seconds: responseTime
+                })
+            }
+        );
+
+        if (!response.ok) {
+            const errorData = await response.json();
+            throw new Error(errorData.detail || "Could not save your answer.");
+        }
+
+        const result = await response.json();
+
+        buttons.forEach((button, index) => {
+            if (index === result.correct_answer) {
+                button.classList.add("correct");
+            } else if (index === selectedAnswer) {
+                button.classList.add("incorrect");
+            }
+        });
+
+        feedbackElement.className =
+            "feedback show " + (result.is_correct ? "good" : "bad");
+
+        feedbackElement.textContent =
+            (result.is_correct ? "Correct! " : "Not quite. ") +
+            result.explanation +
+            " Your estimated mastery for this skill is now " +
+            result.mastery + "%.";
+
+        document.getElementById("progress").style.width =
+            ((currentIndex + 1) / exercises.length * 100) + "%";
+
+        nextButton.textContent =
+            currentIndex === exercises.length - 1
+                ? "Finish practice"
+                : "Next exercise →";
+        nextButton.hidden = false;
+
+    } catch (error) {
+        submitted = false;
+        buttons.forEach(button => button.disabled = false);
+        statusElement.textContent = error.message;
+    }
+}
+
+nextButton.addEventListener("click", () => {
+    if (!submitted) return;
+
+    currentIndex++;
+    if (currentIndex < exercises.length) {
+        showExercise();
+    } else {
+        questionElement.textContent = "Practice session completed!";
+        answersElement.innerHTML = "";
+        feedbackElement.className = "feedback show good";
+        feedbackElement.textContent =
+            "Your answers have been saved. Your individual learning profile has been updated.";
+        nextButton.hidden = true;
+        document.getElementById("counter").textContent =
+            exercises.length + " exercises completed";
+        document.getElementById("progress").style.width = "100%";
+        document.getElementById("skill-label").textContent =
+            "Session completed";
+        statusElement.innerHTML =
+            '<a href="progress.html">View your updated learning progress →</a>';
+    }
+});
+
+loadExercises();
+</script>
+</body>
+</html>

@@ -1,0 +1,511 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice & Quizzes | PromptLab</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+    margin: 0;
+    background: #F4F8FF;
+    color: #172B4D;
+    font-family: 'DM Sans', sans-serif;
+}
+
+        .container {
+            max-width: 1050px;
+            margin: auto;
+            padding: 40px 25px;
+        }
+
+        .eyebrow {
+    color: #3972E8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+}
+
+h1, h2, h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    color: #172B4D;
+}
+
+h1 {
+    font-size: 36px;
+    margin: 12px 0;
+}
+
+.subtitle {
+    color: #64748B;
+    line-height: 1.7;
+}
+
+.back-link {
+    color: #3972E8;
+    text-decoration: none;
+    display: inline-block;
+    margin-bottom: 35px;
+    transition: color 0.3s ease;
+}
+
+.back-link:hover {
+    color: #2458B8;
+}
+
+        .quiz-card {
+            background: #101b20;
+            border: 1px solid #26383e;
+            border-radius: 18px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        .quiz-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    color: #64748B;
+    font-size: 13px;
+}
+
+.progress-track {
+    background: #E1ECFF;
+    height: 7px;
+    border-radius: 10px;
+    margin: 20px 0 30px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    background: linear-gradient(90deg, #3972E8, #35B9CF);
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+        #question {
+            font-size: 23px;
+            line-height: 1.5;
+        }
+
+        .answers {
+            display: grid;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .answer {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 17px;
+    border-radius: 10px;
+    border: 1px solid #D5E3F5;
+    background: #FFFFFF;
+    color: #172B4D;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1.5;
+    transition: all 0.2s ease;
+}
+
+.answer:hover:not(:disabled) {
+    border-color: #3972E8;
+    background: #EDF4FF;
+    box-shadow: 0 4px 12px rgba(57, 114, 232, 0.08);
+}
+
+.answer:disabled {
+    cursor: default;
+    opacity: 0.9;
+}
+
+.answer.correct {
+    border-color: #16845B;
+    background: #E7F7F1;
+    color: #16845B;
+}
+
+.answer.incorrect {
+    border-color: #C65353;
+    background: #FFF1F0;
+    color: #C65353;
+}
+
+        .feedback {
+            display: none;
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 22px;
+            line-height: 1.7;
+        }
+
+        .feedback.show {
+    display: block;
+}
+
+.feedback.good {
+    background: #E7F7F1;
+    color: #16845B;
+    border: 1px solid #BCEBD8;
+}
+
+.feedback.bad {
+    background: #FFF1F0;
+    color: #C65353;
+    border: 1px solid #F5CDCA;
+}
+
+        .button {
+    border: none;
+    border-radius: 9px;
+    padding: 13px 20px;
+    background: #3972E8;
+    color: #FFFFFF;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+        .button:hover {
+    background: #2458B8;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(57, 114, 232, 0.18);
+}
+
+        .button:disabled {
+            opacity: .4;
+            cursor: not-allowed;
+        }
+
+        .button.secondary {
+    background: #EDF4FF;
+    color: #2458B8;
+    border: 1px solid #D5E3F5;
+    transition: all 0.3s ease;
+}
+
+.button.secondary:hover {
+    background: #E1ECFF;
+    border-color: #3972E8;
+    transform: translateY(-2px);
+}
+
+        .actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 25px;
+        }
+
+        .result {
+            display: none;
+            text-align: center;
+            padding: 35px 15px;
+        }
+
+        .result.show { display: block; }
+
+        .score {
+    font-size: 58px;
+    color: #3972E8;
+    font-family: 'Space Grotesk', sans-serif;
+    margin: 20px 0;
+}
+
+        .result p { color: #a8b9b9; line-height: 1.7; }
+
+        @media(max-width: 600px) {
+            h1 { font-size: 29px; }
+            .quiz-card { padding: 20px; }
+            #question { font-size: 19px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="container">
+
+    <a href="../index.html" class="back-link">← Back to Dashboard</a>
+
+    <header>
+        <div class="eyebrow">TEST YOUR KNOWLEDGE</div>
+        <h1>Practice & Quizzes</h1>
+        <p class="subtitle">
+            Challenge yourself, apply what you have learned
+            and improve your Prompt Engineering skills.
+        </p>
+    </header>
+
+    <section class="quiz-card" style="margin-bottom:24px;">
+        <div class="eyebrow">PERSONALIZED LEARNING</div>
+        <h2>Adaptive Practice</h2>
+        <p>
+            Get exercises selected according to your individual learning
+            progress and strengthen the skills that need more practice.
+        </p>
+        <a class="button" href="adaptive-practice.html"
+           style="display:inline-block;text-decoration:none;">
+            Start Adaptive Practice →
+        </a>
+    </section>
+
+    <section class="quiz-card" id="quiz">
+
+        <div class="quiz-top">
+            <span>BEGINNER · PROMPT ENGINEERING</span>
+            <span id="question-counter">Question 1 / 5</span>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <h2 id="question"></h2>
+
+        <div class="answers" id="answers"></div>
+
+        <div class="feedback" id="feedback" aria-live="polite"></div>
+
+        <div class="actions">
+            <button class="button" id="next-btn" disabled>
+                Next question →
+            </button>
+        </div>
+
+    </section>
+
+    <section class="quiz-card result" id="result">
+
+        <div class="eyebrow">QUIZ COMPLETED</div>
+        <h2>Your results</h2>
+
+        <div class="score" id="final-score">0 / 5</div>
+
+        <p id="result-message"></p>
+
+        <button class="button" id="restart-btn">
+            Try again ↻
+        </button>
+
+        <br><br>
+
+        <a href="learning-paths.html" class="back-link">
+            Explore learning paths →
+        </a>
+
+    </section>
+
+</main>
+
+<script src="../js/progress-store.js"></script>
+
+<script>
+    const questions = [
+        {
+            question: "What is Prompt Engineering?",
+            answers: [
+                "Writing computer programs",
+                "Designing and refining instructions for AI systems",
+                "Training a machine learning model from scratch",
+                "Installing artificial intelligence software"
+            ],
+            correct: 1,
+            explanation: "Prompt Engineering is the process of designing and refining instructions to guide AI systems toward useful and relevant outputs."
+        },
+        {
+            question: "Which element helps an AI understand the background of a task?",
+            answers: [
+                "Context",
+                "Font size",
+                "File extension",
+                "Screen resolution"
+            ],
+            correct: 0,
+            explanation: "Context provides background information that helps the AI understand the situation and respond appropriately."
+        },
+        {
+            question: "Which prompt is more effective?",
+            answers: [
+                "Tell me something",
+                "Explain sensors",
+                "Act as an electronics teacher and explain temperature sensors using two practical examples.",
+                "Do the task"
+            ],
+            correct: 2,
+            explanation: "The third prompt provides a role, a clear task and specific expectations."
+        },
+        {
+            question: "What is the purpose of output constraints?",
+            answers: [
+                "To make the prompt longer",
+                "To define rules and limitations for the response",
+                "To prevent the AI from understanding the task",
+                "To remove all context"
+            ],
+            correct: 1,
+            explanation: "Constraints define requirements such as length, language, tone and other limitations."
+        },
+        {
+            question: "What is Few-shot Prompting?",
+            answers: [
+                "Giving the AI examples to guide its response",
+                "Asking the AI to answer without instructions",
+                "Using only one word in a prompt",
+                "Removing examples from the prompt"
+            ],
+            correct: 0,
+            explanation: "Few-shot Prompting provides examples inside the prompt so the AI can follow a desired pattern."
+        }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let answered = false;
+
+    const questionElement = document.getElementById("question");
+    const answersElement = document.getElementById("answers");
+    const feedbackElement = document.getElementById("feedback");
+    const nextButton = document.getElementById("next-btn");
+    const progressFill = document.getElementById("progress-fill");
+    const counter = document.getElementById("question-counter");
+
+    function showQuestion() {
+        answered = false;
+
+        const item = questions[currentQuestion];
+
+        counter.textContent =
+            `Question ${currentQuestion + 1} / ${questions.length}`;
+
+        questionElement.textContent = item.question;
+        answersElement.innerHTML = "";
+
+        feedbackElement.className = "feedback";
+        feedbackElement.textContent = "";
+
+        progressFill.style.width =
+            `${(currentQuestion / questions.length) * 100}%`;
+
+        item.answers.forEach((answer, index) => {
+            const button = document.createElement("button");
+
+            button.className = "answer";
+            button.textContent =
+                `${String.fromCharCode(65 + index)}. ${answer}`;
+
+            button.addEventListener("click", () => selectAnswer(index));
+
+            answersElement.appendChild(button);
+        });
+
+        nextButton.disabled = true;
+        nextButton.textContent =
+            currentQuestion === questions.length - 1
+                ? "See my results →"
+                : "Next question →";
+    }
+
+    function selectAnswer(index) {
+        if (answered) return;
+
+        answered = true;
+
+        const item = questions[currentQuestion];
+        const buttons = answersElement.querySelectorAll(".answer");
+        const isCorrect = index === item.correct;
+
+        buttons.forEach((button, i) => {
+            button.disabled = true;
+
+            if (i === item.correct) {
+                button.classList.add("correct");
+            } else if (i === index) {
+                button.classList.add("incorrect");
+            }
+        });
+
+        if (isCorrect) {
+            score++;
+            feedbackElement.className = "feedback show good";
+            feedbackElement.textContent = "Correct! " + item.explanation;
+        } else {
+            feedbackElement.className = "feedback show bad";
+            feedbackElement.textContent =
+                "Not quite. " + item.explanation;
+        }
+
+        nextButton.disabled = false;
+        progressFill.style.width =
+            `${((currentQuestion + 1) / questions.length) * 100}%`;
+    }
+
+    nextButton.addEventListener("click", () => {
+        if (!answered) return;
+
+        currentQuestion++;
+
+        if (currentQuestion < questions.length) {
+            showQuestion();
+        } else {
+            showResults();
+        }
+    });
+
+    function showResults() {
+        document.getElementById("quiz").style.display = "none";
+
+        const result = document.getElementById("result");
+        result.classList.add("show");
+
+        document.getElementById("final-score").textContent =
+            `${score} / ${questions.length}`;
+
+        // Save the Practice quiz result.
+        if (window.PromptLabProgress) {
+            window.PromptLabProgress.recordQuiz(
+                "practice_beginner",
+                "Beginner Practice Quiz",
+                score,
+                questions.length
+            );
+        }
+
+        let message;
+
+        if (score === questions.length) {
+            message = "Excellent! You have mastered this beginner quiz.";
+        } else if (score >= 3) {
+            message = "Good work! Review the explanations and keep practicing.";
+        } else {
+            message = "Keep learning! Revisit the lessons and try again.";
+        }
+
+        document.getElementById("result-message").textContent = message;
+    }
+
+    document.getElementById("restart-btn").addEventListener("click", () => {
+        currentQuestion = 0;
+        score = 0;
+
+        document.getElementById("quiz").style.display = "block";
+        document.getElementById("result").classList.remove("show");
+
+        showQuestion();
+    });
+
+    showQuestion();
+</script>
+
+</body>
+</html>

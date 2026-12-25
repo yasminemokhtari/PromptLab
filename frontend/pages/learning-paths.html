@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Paths | PromptLab</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        .learning-page {
+            padding: 45px;
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        .learning-header {
+            margin-bottom: 40px;
+        }
+
+        .learning-header h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .learning-header p {
+    color: #64748B;
+    max-width: 650px;
+    line-height: 1.7;
+}
+
+.learning-intro {
+    background: linear-gradient(120deg, #EDF4FF, #F4F8FF);
+    border: 1px solid #D5E3F5;
+    border-radius: 18px;
+    padding: 30px;
+    margin-bottom: 35px;
+    box-shadow: 0 5px 18px rgba(57, 114, 232, 0.06);
+}
+
+.learning-intro h2 {
+    margin-bottom: 10px;
+    font-family: 'Space Grotesk', sans-serif;
+    color: #2458B8;
+}
+
+.learning-intro p {
+    color: #64748B;
+    line-height: 1.7;
+}
+
+        .learning-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .learning-card {
+    background: #FFFFFF;
+    border: 1px solid #D5E3F5;
+    border-radius: 18px;
+    padding: 26px;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 15px rgba(57, 114, 232, 0.05);
+}
+
+.learning-card:hover {
+    transform: translateY(-6px);
+    border-color: #3972E8;
+    box-shadow: 0 10px 25px rgba(57, 114, 232, 0.12);
+}
+
+.level-tag {
+    display: inline-block;
+    color: #2458B8;
+    background: #EDF4FF;
+    border: 1px solid #D5E3F5;
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+        .learning-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        .learning-card p {
+    color: #64748B;
+    line-height: 1.7;
+    min-height: 85px;
+}
+
+.learning-card ul {
+    padding-left: 19px;
+    color: #64748B;
+    line-height: 2;
+    margin: 20px 0;
+}
+
+.level-button {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 18px;
+    background: #3972E8;
+    color: #FFFFFF;
+    border: 1px solid #3972E8;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.level-button:hover {
+    background: #2458B8;
+    border-color: #2458B8;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(57, 114, 232, 0.18);
+}
+
+        @media (max-width: 900px) {
+            .learning-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .learning-page {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="learning-page">
+
+        <header class="learning-header">
+            <p>YOUR LEARNING JOURNEY</p>
+            <h1>Choose your learning path.</h1>
+            <p>
+                Build your Prompt Engineering skills step by step.
+                Choose the level that matches your current knowledge
+                and progress at your own pace.
+            </p>
+        </header>
+
+        <section class="learning-intro">
+            <h2>Learn. Experiment. Master.</h2>
+            <p>
+                PromptLab combines structured lessons, practical
+                exercises, interactive quizzes and AI-powered guidance
+                to help you become a better prompt designer.
+            </p>
+        </section>
+
+        <section class="learning-grid">
+
+            <article class="learning-card">
+                <span class="level-tag">LEVEL 01 · START HERE</span>
+
+                <h3>Beginner</h3>
+
+                <p>
+                    Discover the fundamentals of Prompt Engineering
+                    and learn how to communicate effectively with AI.
+                </p>
+
+                <ul>
+                    <li>Introduction to Prompt Engineering</li>
+                    <li>Prompt structure</li>
+                    <li>Roles and context</li>
+                    <li>Basic prompt techniques</li>
+                </ul>
+
+                <a href="lessons.html?level=beginner" class="level-button">
+                    Start learning →
+                </a>
+            </article>
+
+            <article class="learning-card">
+                <span class="level-tag">LEVEL 02 · BUILD SKILLS</span>
+
+                <h3>Intermediate</h3>
+
+                <p>
+                    Improve your prompts with examples, constraints,
+                    structured instructions and iterative refinement.
+                </p>
+
+                <ul>
+                    <li>Few-shot prompting</li>
+                    <li>Prompt decomposition</li>
+                    <li>Output constraints</li>
+                    <li>Iterative improvement</li>
+                </ul>
+
+                <a href="lessons.html?level=intermediate" class="level-button">
+                    Explore this level →
+                </a>
+            </article>
+
+            <article class="learning-card">
+                <span class="level-tag">LEVEL 03 · MASTER AI</span>
+
+                <h3>Advanced</h3>
+
+                <p>
+                    Explore complex prompting strategies and learn
+                    to design reliable AI workflows.
+                </p>
+
+                <ul>
+                    <li>Advanced prompting strategies</li>
+                    <li>Complex task decomposition</li>
+                    <li>Prompt evaluation</li>
+                    <li>Reliable AI workflows</li>
+                </ul>
+
+                <a href="lessons.html?level=advanced" class="level-button">
+                    Master advanced prompting →
+                </a>
+            </article>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

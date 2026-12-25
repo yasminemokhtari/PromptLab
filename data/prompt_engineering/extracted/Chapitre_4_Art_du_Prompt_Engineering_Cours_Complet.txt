@@ -1,0 +1,629 @@
+--- PAGE 1 ---
+CHAPITRE 4
+L’ART DU
+PROMPT ENGINEERING
+Atelier pratique • De la requête vague au résultat maîtrisé
+Objectif du chapitre
+Apprendre à formuler, structurer, tester et améliorer des
+instructions destinées aux modèles d’intelligence artificielle
+générative.
+Cours complet • Notions • Méthodes • Exemples guidés • Travaux
+pratiques • Évaluation
+Public cible : étudiants, enseignants et utilisateurs débutants ou intermédiaires des outils d’IA générative.
+
+--- PAGE 2 ---
+Plan du cours
+Ce support suit une progression en trois axes : construire un prompt efficace, mobiliser des techniques
+avancées, puis appliquer ces méthodes à des tâches concrètes.
+Partie Contenu Résultat attendu
+1. Fondamentaux Définition, fonctionnement général, limites et
+qualité d’un prompt
+Comprendre pourquoi la formulation influence la
+réponse
+2. Structure
+efficace
+Rôle, contexte, tâche, contraintes, format et
+critères de réussite
+Rédiger une requête complète et non ambiguë
+3. Techniques
+avancées
+Itération, few-shot, décomposition, vérification et
+combinaison
+Améliorer les résultats sur des tâches plus
+complexes
+4. Cas d’usage Rédaction, synthèse, brainstorming et analyse de
+données simples
+Choisir une méthode adaptée à un besoin réel
+5. Atelier &
+évaluation
+Exercices guidés, mini-projet, grille d’évaluation et
+corrigés
+Savoir concevoir et évaluer ses propres prompts
+Fil conducteur : un bon prompt ne consiste pas à écrire beaucoup. Il consiste à réduire les ambiguïtés
+importantes : ce que l’on veut, pourquoi, avec quelles informations, sous quelles contraintes et sous
+quelle forme.
+Compétences visées
+• Définir le prompt engineering et expliquer son intérêt.
+• Transformer une demande vague en consigne exploitable.
+• Utiliser un rôle, un contexte, une tâche, des contraintes et un format de sortie.
+• Appliquer l’itération et le few-shot prompting.
+• Découper une tâche complexe en sous-tâches vérifiables.
+• Utiliser l’IA pour rédiger, résumer, générer des idées et analyser un petit jeu de données.
+• Vérifier les réponses et repérer les limites, erreurs ou informations inventées.
+Prérequis et matériel
+Aucun prérequis technique avancé n’est nécessaire. Il suffit de savoir décrire un besoin et d’avoir accès à
+un assistant conversationnel (ChatGPT, Claude, Gemini ou équivalent). Pour les exercices, prévoir un court
+texte et un petit tableau de données fictives.
+CHAPITRE 4 • PROMPT ENGINEERING 2 / 20
+
+--- PAGE 3 ---
+1. Comprendre le Prompt Engineering
+Un prompt est l’entrée fournie à un modèle d’IA pour lui demander d’effectuer une opération : répondre à
+une question, produire un texte, classer des éléments, expliquer un concept, transformer des données ou
+proposer des idées.
+Le prompt engineering désigne la conception et l’amélioration méthodiques de ces instructions afin
+d’obtenir des réponses plus pertinentes, cohérentes et adaptées à un objectif. Il ne s’agit pas de trouver
+une formule magique : on formule une hypothèse, on observe le résultat, puis on ajuste.
+1.1 Pourquoi la formulation compte-t-elle ?
+• Le modèle ne connaît pas automatiquement l’intention précise de l’utilisateur.
+• Des mots vagues comme « intéressant », « professionnel » ou « détaillé » peuvent être interprétés de
+plusieurs façons.
+• Le contexte change la réponse : public visé, niveau, domaine, objectif et contraintes.
+• Le format attendu influence fortement l’utilité du résultat.
+• Les modèles peuvent produire des erreurs, omettre des éléments ou présenter une information incertaine
+avec assurance.
+1.2 Du prompt faible au prompt utile
+Demande vague Problème Demande améliorée
+Explique-moi l’IA. Sujet trop vaste, niveau inconnu. Explique le principe d’un grand modèle de langage à un
+étudiant de première année, en 180 mots maximum, avec
+une analogie et deux limites.
+Fais un résumé. Document, longueur et objectif
+inconnus.
+Résume le texte ci-dessous en 5 points, en conservant les
+idées principales et les chiffres importants. N’ajoute aucune
+information externe.
+Donne-moi des idées. Domaine et critères absents. Propose 8 idées de mini-projets étudiants combinant capteurs
+et IA, réalisables en 6 semaines avec un budget limité.
+Classe-les par difficulté.
+1.3 Comment un modèle répond-il ?
+Un modèle de langage génère une réponse à partir des motifs appris pendant son entraînement et du
+contexte fourni dans la conversation. Il ne vérifie pas automatiquement chaque affirmation dans une base
+de données fiable. Selon l’outil, il peut aussi accéder à des documents, à une recherche web ou à des
+fonctions externes, mais ces capacités doivent être distinguées de la simple génération de texte.
+À retenir : la qualité du prompt améliore les chances d’obtenir un résultat adapté, mais ne garantit ni la
+vérité, ni l’exhaustivité, ni l’absence de biais. Toute information importante doit être vérifiée.
+CHAPITRE 4 • PROMPT ENGINEERING 3 / 20
+
+--- PAGE 4 ---
+2. Structurer une requête efficace
+Une méthode pratique consiste à assembler cinq éléments : rôle, contexte, tâche, contraintes et format.
+On peut ajouter des critères de réussite et une consigne de vérification lorsque l’enjeu le justifie.
+2.1 Les cinq éléments fondamentaux
+Élément Question à se poser Exemple
+Rôle Quelle expertise ou posture doit adopter
+l’assistant ?
+« Agis comme un enseignant de physique pour débutants. »
+Contexte Que doit-il savoir pour comprendre la
+situation ?
+« Les étudiants connaissent les notions de tension et de courant,
+mais pas les semi-conducteurs. »
+Tâche Quelle action précise doit-il réaliser ? « Explique le fonctionnement d’une diode. »
+Contraintes Quelles limites ou règles respecter ? « 250 mots maximum, vocabulaire simple, aucune formule non
+expliquée. »
+Format À quoi doit ressembler le résultat ? « Utilise 3 sections et termine par 2 questions de vérification. »
+2.2 Modèle de prompt réutilisable
+RÔLE
+Tu es [rôle / expertise / posture].
+CONTEXTE
+Voici les informations utiles : [public, niveau, situation, données].
+TÂCHE
+Réalise précisément l'action suivante : [verbe + résultat attendu].
+CONTRAINTES
+- [longueur / niveau / langue]
+- [éléments à inclure ou à éviter]
+- [sources ou données autorisées]
+FORMAT DE SORTIE
+Présente le résultat sous forme de [tableau / liste / étapes / texte].
+CRITÈRES DE RÉUSSITE
+La réponse sera réussie si [critères observables].
+Si une information indispensable manque, pose une question avant de conclure.
+2.3 Exemple complet : expliquer une notion
+Objectif : préparer une explication accessible du concept de capteur pour des étudiants débutants.
+Tu es un enseignant en instrumentation.
+Contexte : les apprenants découvrent les capteurs et connaissent
+les grandeurs physiques, mais n'ont pas encore étudié la chaîne
+de mesure.
+Tâche : explique ce qu'est un capteur et comment il transforme
+une grandeur physique en information exploitable.
+Contraintes : français simple, niveau débutant, 200 à 250 mots.
+Utilise l'exemple d'un capteur de température. Distingue bien
+la grandeur mesurée, le phénomène de conversion et le signal.
+Format : titre, explication en 3 étapes, exemple concret,
+puis 3 questions de compréhension avec réponses séparées.
+CHAPITRE 4 • PROMPT ENGINEERING 4 / 20
+
+--- PAGE 5 ---
+2.4 Préciser sans surcharger
+• Remplacer « explique bien » par des critères : niveau, longueur, exemples, vocabulaire.
+• Remplacer « fais un tableau » par les colonnes souhaitées.
+• Indiquer le public : enfant, étudiant débutant, technicien, décideur, etc.
+• Fournir les données pertinentes plutôt que supposer que le modèle les connaît.
+• Éviter les instructions contradictoires, par exemple « réponse très courte » et « explique tous les détails ».
+Conseil : un prompt peut être court si la tâche est simple. Ajoutez du contexte uniquement lorsqu’il
+change réellement la réponse.
+CHAPITRE 4 • PROMPT ENGINEERING 5 / 20
+
+--- PAGE 6 ---
+3. Bonnes pratiques pour obtenir des réponses
+précises
+3.1 Être explicite et observable
+Une consigne est plus facile à suivre lorsqu’elle décrit un résultat vérifiable. « Sois pertinent » est subjectif
+; « donne 4 recommandations, chacune justifiée en une phrase et classée par priorité » est mesurable.
+3.2 Délimiter les informations fournies
+Quand on transmet un texte, un extrait ou des données, il est utile de séparer clairement les instructions
+du contenu à traiter. On peut utiliser des titres, des blocs ou des balises.
+Consigne :
+Résume le document placé entre <document> et </document>.
+N'utilise que les informations présentes dans le document.
+Si une donnée n'est pas fournie, écris « non précisé ».
+<document>
+[Coller ici le texte à analyser]
+</document>
+3.3 Demander un traitement de l'incertitude
+• Demander de distinguer les faits fournis, les déductions et les hypothèses.
+• Demander de signaler les informations manquantes.
+• Exiger des références ou citations lorsque le travail s’appuie sur des documents.
+• Ne pas demander de fabriquer une source, une statistique ou une citation.
+• Pour les décisions sensibles, utiliser une expertise humaine et des sources fiables.
+3.4 Spécifier la sortie
+Besoin Format à demander
+Comparer des options Tableau : critères, avantages, limites, recommandation
+Suivre une procédure Étapes numérotées, prérequis, résultat attendu
+Décider rapidement Résumé exécutif, options, risques, prochaine action
+Apprendre une notion Définition, analogie, exemple, erreur fréquente, mini-quiz
+Analyser des données Méthode, calculs, tableau de résultats, limites
+3.5 Les erreurs fréquentes
+Erreur Correction
+Demande trop générale Préciser l’objectif et le public.
+Contexte absent Fournir les éléments utiles et les limites.
+Plusieurs tâches mélangées Séparer ou numéroter les tâches.
+Format non indiqué Décrire les rubriques ou colonnes attendues.
+Confiance aveugle dans la réponse Vérifier les faits et les calculs.
+Prompt trop long et redondant Supprimer les détails qui n’influencent pas le résultat.
+CHAPITRE 4 • PROMPT ENGINEERING 6 / 20
+
+--- PAGE 7 ---
+4. Techniques avancées
+4.1 L’itération : améliorer progressivement
+L’itération consiste à utiliser une première réponse comme diagnostic pour améliorer la requête. Il est
+rarement nécessaire de réécrire tout le prompt : on identifie ce qui manque et on modifie un élément à la
+fois.
+Étape Action Exemple de retour
+1. Formuler Écrire une première demande claire. « Explique le machine learning. »
+2. Observer Lire la réponse et repérer les écarts. Trop technique, pas d’exemple.
+3. Diagnosti
+quer
+Identifier la cause probable. Le niveau et le format n’étaient pas précisés.
+4. Ajuster Ajouter une consigne ciblée. « Niveau débutant, analogie et exemple concret. »
+5. Évaluer Comparer la nouvelle réponse aux critères. La réponse est-elle plus compréhensible ?
+Exemple d’itération :
+Prompt 1 : Explique les réseaux de neurones.
+Observation : réponse trop longue et abstraite.
+Prompt 2 : Explique les réseaux de neurones à un étudiant débutant
+en 150 mots. Utilise l'analogie d'un système qui apprend à reconnaître
+des images. Évite les équations.
+Observation : le texte est clair, mais l'apprenant ne vérifie pas
+s'il a compris.
+Prompt 3 : Garde l'explication et ajoute 3 questions progressives
+avec un corrigé court à la fin.
+4.2 Few-shot prompting : apprendre par exemples
+Le few-shot prompting consiste à inclure quelques exemples d’entrées et de sorties attendues dans le
+prompt. Le modèle peut ainsi reproduire une structure, un style ou une règle de classification sans qu’il
+soit nécessaire de réentraîner le modèle.
+Quand l’utiliser ? Pour la classification, l’extraction d’informations, la reformulation selon un style donné,
+la génération de réponses structurées ou l’application d’une convention particulière.
+Tu es un assistant qui classe les retours étudiants en
+POSITIF, NÉGATIF ou NEUTRE.
+Exemples :
+Entrée : « Le cours était clair et bien organisé. »
+Sortie : POSITIF
+Entrée : « Je n'ai pas compris les explications. »
+Sortie : NÉGATIF
+Entrée : « Le cours a duré deux heures. »
+Sortie : NEUTRE
+Maintenant, classe ce commentaire :
+« Les exercices étaient utiles, mais le rythme était trop rapide. »
+Réponds avec une seule étiquette et une justification de 10 mots maximum.
+Bonnes pratiques : fournir des exemples corrects, représentatifs et suffisamment variés. Les exemples
+doivent montrer la forme attendue sans introduire de règle involontaire.
+CHAPITRE 4 • PROMPT ENGINEERING 7 / 20
+
+--- PAGE 8 ---
+4.3 Zero-shot, one-shot et few-shot
+Approche Description Exemple d’utilisation
+Zero-shot Aucun exemple fourni ; seule l’instruction est
+donnée.
+« Classe ce commentaire en positif ou négatif. »
+One-shot Un exemple est fourni. Montrer une classification avant le nouveau cas.
+Few-shot Plusieurs exemples sont fournis. Montrer plusieurs cas et leurs étiquettes.
+CHAPITRE 4 • PROMPT ENGINEERING 8 / 20
+
+--- PAGE 9 ---
+4. Techniques avancées (suite)
+4.4 Décomposition des tâches complexes
+Une demande complexe peut contenir plusieurs opérations : comprendre un document, extraire des
+données, comparer, calculer, puis rédiger une conclusion. La décomposition consiste à transformer cette
+demande en sous-tâches ordonnées et vérifiables.
+Exemple : « Analyse ce rapport et prépare une synthèse pour la direction. »
+Sous-tâche Résultat intermédiaire
+1. Identifier le sujet et l’objectif Une phrase qui décrit le rapport.
+2. Extraire les informations clés Liste des chiffres, faits et conclusions.
+3. Organiser les résultats Thèmes ou catégories cohérents.
+4. Identifier les limites Données manquantes, incertitudes et biais possibles.
+5. Rédiger la synthèse Résumé structuré et recommandations justifiées.
+Tu dois analyser le rapport fourni et produire une synthèse.
+Procède en cinq phases :
+1. Décris le sujet et l'objectif du rapport.
+2. Extrais les faits, chiffres et conclusions explicitement présents.
+3. Regroupe les résultats par thème.
+4. Signale les limites et les informations manquantes.
+5. Rédige une synthèse de 250 mots pour un lecteur non spécialiste.
+N'invente aucune donnée. Sépare clairement les faits et les
+interprétations. Si une conclusion ne peut pas être établie,
+indique-le.
+4.5 Raisonnement guidé et vérification
+Pour les tâches qui demandent une analyse, on peut demander au modèle de présenter une méthode, des
+étapes de calcul, des hypothèses et une vérification finale. L’objectif pédagogique est d’obtenir une
+réponse contrôlable, pas de considérer le texte explicatif comme une preuve automatique de vérité.
+Résous le problème en présentant :
+- les données disponibles ;
+- la formule ou la méthode utilisée ;
+- les calculs utiles ;
+- le résultat avec son unité ;
+- une vérification de cohérence.
+Si les données sont insuffisantes, indique ce qui manque.
+Problème : [insérer le problème].
+4.6 Self-consistency : comparer plusieurs pistes
+Pour certains problèmes de raisonnement, demander plusieurs approches indépendantes puis comparer
+leurs résultats peut aider à repérer une incohérence. Cette méthode ne rend pas automatiquement une
+réponse correcte : plusieurs réponses peuvent partager la même erreur. Il faut donc vérifier avec une
+méthode fiable ou un calcul externe.
+4.7 Combiner les techniques
+Les techniques peuvent être combinées : rôle + contexte + few-shot + décomposition + format de sortie
++ vérification. Il faut cependant éviter d’accumuler des consignes inutiles. La meilleure combinaison est
+celle qui répond au besoin réel.
+CHAPITRE 4 • PROMPT ENGINEERING 9 / 20
+
+--- PAGE 10 ---
+Règle pratique : pour une tâche simple, commencez par une instruction claire. Ajoutez des exemples ou
+une décomposition seulement si les résultats montrent que cela améliore la qualité.
+CHAPITRE 4 • PROMPT ENGINEERING 10 / 20
+
+--- PAGE 11 ---
+5. Cas d’usage concrets
+5.1 Rédaction
+L’IA peut aider à préparer un courriel, reformuler un paragraphe, adapter un texte à un public ou corriger
+la structure d’un document. L’utilisateur doit fournir le destinataire, l’objectif, le ton, les informations
+indispensables et la longueur souhaitée.
+Rôle : tu es un assistant de communication académique.
+Contexte : je suis étudiant et je dois écrire à mon enseignant
+pour demander un rendez-vous au sujet d'un projet.
+Tâche : rédige un courriel poli et professionnel.
+Contraintes : ton respectueux, 120 mots maximum, ne pas inventer
+de dates ni de détails. Laisse des champs entre crochets si une
+information manque.
+Format : objet + formule d'appel + corps + formule de politesse.
+5.2 Synthèse de documents
+Une synthèse doit conserver les idées essentielles sans déformer le document. Il est utile de préciser le
+public cible, la longueur, les éléments à extraire et la manière de signaler les absences d’information.
+Résume le texte fourni pour un étudiant de première année.
+Produis :
+1. une idée générale en 2 phrases ;
+2. les 5 idées principales ;
+3. les définitions importantes ;
+4. les chiffres ou dates à retenir ;
+5. 3 questions de révision.
+Reste fidèle au document. N'ajoute pas de faits externes.
+Pour toute information absente, écris « non mentionné ».
+TEXTE :
+[Coller le texte ici]
+5.3 Brainstorming : générer et sélectionner des idées
+Le brainstorming assisté par IA est plus efficace lorsqu’on définit un problème, des contraintes de
+faisabilité et des critères de sélection. On peut demander d’abord une liste divergente, puis une
+comparaison convergente.
+Tu es un facilitateur d'innovation.
+Problème : proposer des mini-projets étudiants qui utilisent
+l'intelligence artificielle pour améliorer l'apprentissage.
+Contraintes : durée de 4 à 6 semaines, équipe de 2 à 3 personnes,
+outils accessibles gratuitement ou à faible coût.
+Étape 1 : propose 10 idées variées, sans les classer.
+Étape 2 : évalue chaque idée selon faisabilité, intérêt pédagogique
+et difficulté technique (note de 1 à 5).
+Étape 3 : sélectionne les 3 meilleures et justifie le choix.
+Présente les résultats sous forme de tableau.
+CHAPITRE 4 • PROMPT ENGINEERING 11 / 20
+
+--- PAGE 12 ---
+5.4 Analyse de données simples
+Un modèle peut aider à interpréter un tableau, calculer des indicateurs simples ou suggérer des
+visualisations. Pour des calculs importants, il faut vérifier les résultats avec un tableur, un script ou une
+calculatrice. Le prompt doit préciser les unités, les colonnes et la signification des valeurs.
+Jeu de données fictif : mesures de température relevées par un capteur.
+Essai Température (°C) Humidité (%)
+1 21,2 45
+2 21,5 46
+3 21,3 44
+4 22,1 47
+5 21,4 45
+Analyse le petit tableau de mesures ci-dessus.
+1. Calcule la température moyenne et l'étendue (max - min).
+2. Identifie la valeur minimale et la valeur maximale.
+3. Décris en 2 phrases la variation observée.
+4. Propose un graphique adapté et explique pourquoi.
+5. Signale les limites de l'analyse avec seulement 5 mesures.
+Vérifie les calculs et affiche les unités.
+N'infère pas de relation de causalité entre température et humidité.
+CHAPITRE 4 • PROMPT ENGINEERING 12 / 20
+
+--- PAGE 13 ---
+6. Méthode de travail : de la demande au
+résultat
+6.1 La procédure en six étapes
+Étape Question de contrôle
+1. Définir le besoin Quel résultat concret est-ce que je veux obtenir ?
+2. Préparer le contexte Quelles informations sont indispensables ?
+3. Structurer le prompt Ai-je précisé tâche, contraintes et format ?
+4. Lancer et observer La réponse satisfait-elle mon objectif ?
+5. Corriger et itérer Quel élément précis dois-je améliorer ?
+6. Vérifier et utiliser Les faits, calculs et références sont-ils fiables ?
+6.2 Grille d’évaluation d’un prompt
+Attribuez une note de 0 à 2 pour chaque critère : 0 = absent, 1 = partiel, 2 = clair et exploitable. Le total
+maximal est de 12 points.
+Critère 0 point 1 point 2 points
+Objectif Absent Partiellement défini Précis et observable
+Contexte Absent Quelques éléments Informations utiles suffisantes
+Tâche Ambiguë Compréhensible mais large Action clairement formulée
+Contraintes Absentes Quelques contraintes Contraintes cohérentes
+Format Non précisé Partiellement précisé Structure explicite
+Vérification Aucune Vérification vague Critères de qualité définis
+Interprétation indicative : 0–4 : prompt à reconstruire ; 5–8 : prompt utilisable mais à préciser ; 9–12 :
+prompt bien structuré. Cette grille évalue la formulation, pas la vérité de la réponse.
+6.3 Vérifier une réponse générée
+• Exactitude : les faits, noms, dates et calculs sont-ils corrects ?
+• Fidélité : la réponse respecte-t-elle le document ou les données fournis ?
+• Complétude : les éléments demandés sont-ils tous présents ?
+• Cohérence : les conclusions découlent-elles réellement des informations ?
+• Traçabilité : les sources sont-elles accessibles et vérifiables ?
+• Confidentialité : ai-je évité de transmettre des données personnelles ou sensibles inutilement ?
+CHAPITRE 4 • PROMPT ENGINEERING 13 / 20
+
+--- PAGE 14 ---
+7. Atelier pratique
+L’atelier peut être réalisé individuellement ou en binôme. Pour chaque exercice, conserver le prompt
+initial, la réponse obtenue, la version améliorée et une courte justification des changements.
+Exercice 1 — Améliorer une requête vague
+Prompt initial : « Fais-moi un cours sur les capteurs. »
+Travail demandé :
+• Identifier au moins quatre informations manquantes.
+• Réécrire le prompt en précisant le rôle, le public, la tâche, les contraintes et le format.
+• Tester le prompt et évaluer la réponse avec la grille de la section 6.2.
+Exercice 2 — Construire un few-shot
+Objectif : classer des commentaires de cours en SATISFAIT, MITIGÉ ou INSATISFAIT.
+Commentaires à traiter :
+Commentaire Étiquette attendue (à
+déterminer)
+« Les explications étaient claires et les exemples utiles. » À compléter
+« Le contenu était intéressant, mais le rythme trop rapide. » À compléter
+« Je n'ai pas trouvé les consignes compréhensibles. » À compléter
+Construisez un prompt avec trois exemples représentatifs, puis testez-le sur les commentaires ci-dessus.
+Vérifiez que les exemples couvrent bien les trois catégories.
+Exercice 3 — Décomposer une tâche
+Situation : un enseignant vous remet un document de 12 pages et souhaite préparer une séance de
+révision de 30 minutes.
+Proposez un prompt qui décompose le travail en extraction des notions, hiérarchisation, création d’un plan
+de séance, génération d’exercices et vérification de la couverture du document.
+Exercice 4 — Analyser des données
+Utilisez le tableau de températures de la section 5.4. Demandez à l’IA de calculer la moyenne, l’étendue
+et de proposer un graphique. Vérifiez les calculs indépendamment.
+Mini-projet — Assistant de révision
+Concevez un prompt qui transforme un extrait de cours en une fiche de révision adaptée à un étudiant
+débutant.
+• Le prompt doit identifier les notions essentielles et les définir.
+• Il doit produire un exemple concret et une erreur fréquente à éviter.
+• Il doit générer 5 questions de difficulté progressive.
+• Il doit fournir un corrigé séparé et signaler les notions absentes de l’extrait.
+• Le résultat doit rester fidèle au document transmis.
+CHAPITRE 4 • PROMPT ENGINEERING 14 / 20
+
+--- PAGE 15 ---
+8. Évaluation des acquis
+Répondez sans consulter les sections précédentes, puis comparez avec le corrigé.
+1. Qu’est-ce que le prompt engineering ?
+• A. Programmer un modèle de langage
+• B. Concevoir et améliorer des instructions pour orienter la réponse d’un modèle
+• C. Entraîner un modèle avec des milliers d’images
+2. Quel élément précise les informations utiles sur la situation ?
+• A. Le contexte
+• B. Le format
+• C. Le rôle
+3. Le few-shot prompting consiste à :
+• A. Fournir plusieurs exemples d’entrées et de sorties
+• B. Supprimer le contexte
+• C. Demander une réponse en une phrase
+4. Pourquoi itérer sur un prompt ?
+• A. Pour rendre le prompt plus long
+• B. Pour corriger les écarts observés et améliorer le résultat
+• C. Pour garantir que l’IA ne se trompe jamais
+5. Quelle est la meilleure pratique pour une synthèse fidèle ?
+• A. Autoriser l’IA à compléter les passages manquants
+• B. Demander de conserver les idées essentielles et signaler les informations absentes
+• C. Demander un résumé sans préciser le document
+6. Une tâche complexe doit souvent être :
+• A. Décomposée en sous-tâches
+• B. Répétée mot pour mot
+• C. Confiée sans contexte
+7. Une réponse générée par IA est-elle nécessairement exacte ?
+• A. Oui
+• B. Non, elle doit être vérifiée
+• C. Seulement si elle est longue
+8. Pour analyser un tableau de données, il faut préciser :
+• A. Les colonnes, unités et opérations attendues
+• B. Seulement le mot « analyse »
+• C. Le style littéraire
+Questions de réflexion
+9. Réécrivez « Donne-moi des idées de projet IA » en une requête structurée.
+10. Dans quel cas le few-shot est-il plus utile qu’un prompt zero-shot ?
+11. Pourquoi une explication détaillée d’un modèle ne suffit-elle pas à prouver qu’elle est correcte ?
+CHAPITRE 4 • PROMPT ENGINEERING 15 / 20
+
+--- PAGE 16 ---
+9. Corrigés et éléments de réponse
+Corrigé du quiz
+Question Réponse Justification
+1 B Le prompt engineering vise la conception et l’optimisation des instructions.
+2 A Le contexte décrit la situation, le public et les informations utiles.
+3 A Le few-shot donne des exemples pour guider la sortie.
+4 B L’itération s’appuie sur l’observation et l’ajustement.
+5 B La fidélité exige de ne pas inventer les informations manquantes.
+6 A La décomposition rend le travail plus clair et contrôlable.
+7 B Une réponse peut contenir des erreurs ou des affirmations non vérifiées.
+8 A Les unités et les opérations évitent les ambiguïtés.
+Éléments de réponse aux exercices
+Exercice 1 : une bonne reformulation précise au minimum le niveau, le type de capteurs, l’objectif
+pédagogique, la longueur et le format. Exemple :
+Tu es un enseignant en instrumentation. Prépare une introduction
+aux capteurs pour des étudiants débutants en électronique.
+Explique la définition, la chaîne de mesure, trois familles de
+capteurs et un exemple concret pour chacune. Utilise un langage
+accessible, 600 mots maximum, des sous-titres et un tableau
+comparatif. Termine par cinq questions de révision.
+Exercice 2 : SATISFAIT pour le premier commentaire ; MITIGÉ pour le deuxième ; INSATISFAIT pour le
+troisième. Le prompt doit préciser qu’un commentaire contenant à la fois un point positif et une critique
+importante peut être classé MITIGÉ.
+Exercice 3 : séparer l’extraction des notions, leur hiérarchisation, le plan de séance, les activités et la
+vérification de couverture. Demander à l’IA de signaler les notions absentes plutôt que de les inventer.
+Exercice 4 : moyenne = 21,5 °C ; minimum = 21,2 °C ; maximum = 22,1 °C ; étendue = 0,9 °C. Les cinq
+mesures montrent une variation limitée, avec une valeur plus élevée au quatrième essai. Un graphique en
+ligne ou en points permet de visualiser l’évolution selon l’ordre des essais.
+Important : les données de l’exercice sont fictives et servent uniquement à apprendre la formulation
+d’une demande d’analyse.
+CHAPITRE 4 • PROMPT ENGINEERING 16 / 20
+
+--- PAGE 17 ---
+10. Bibliothèque de prompts prêts à adapter
+A. Expliquer un concept
+Agis comme un enseignant spécialisé en [domaine].
+Explique [concept] à un public de niveau [niveau].
+Commence par une définition simple, puis donne une analogie,
+un exemple concret et une erreur fréquente.
+Limite-toi à [longueur]. Termine par [nombre] questions.
+B. Résumer un document
+Résume le document ci-dessous pour [public].
+Présente : idée générale, idées clés, termes importants,
+chiffres/dates et questions de révision.
+Respecte strictement le contenu fourni. Distingue les faits
+des interprétations et signale les informations absentes.
+Document : [texte]
+C. Comparer deux options
+Compare [option A] et [option B] pour l'objectif suivant : [objectif].
+Utilise les critères : [critères].
+Présente un tableau avec avantages, limites, coûts/efforts
+si connus et risques. Termine par une recommandation conditionnelle.
+Ne suppose pas les informations qui ne sont pas fournies.
+D. Améliorer un texte
+Révise le texte ci-dessous pour [objectif et public].
+Conserve le sens et les informations. Améliore la clarté,
+la structure et la grammaire. N'ajoute aucun fait.
+Fournis : version révisée, puis liste courte des changements.
+Texte : [texte]
+E. Préparer un brainstorming
+Aide-moi à trouver des idées pour [problème].
+Contexte : [situation].
+Contraintes : [temps, budget, compétences, outils].
+Propose d'abord [nombre] idées variées, puis évalue-les selon
+[faisabilité, impact, difficulté]. Justifie les meilleures.
+F. Analyser un jeu de données
+Analyse le tableau fourni.
+Décris les colonnes et unités, calcule [indicateurs],
+identifie les tendances et propose un graphique adapté.
+Montre les résultats et vérifie les calculs.
+Ne déduis pas de causalité sans preuve.
+Signale les limites du jeu de données.
+Données : [tableau]
+G. Créer un quiz
+À partir du document fourni, crée [nombre] questions
+pour des apprenants de niveau [niveau].
+Mélange questions de compréhension et d'application.
+Fournis les réponses dans une section séparée avec une
+justification brève. N'évalue que les notions présentes
+dans le document.
+CHAPITRE 4 • PROMPT ENGINEERING 17 / 20
+
+--- PAGE 18 ---
+H. Faire vérifier un prompt
+Voici mon objectif : [objectif].
+Voici mon prompt actuel : [prompt].
+Évalue-le selon la clarté, le contexte, la tâche, les contraintes
+et le format. Identifie les ambiguïtés, puis propose une version
+améliorée. Explique brièvement les changements.
+CHAPITRE 4 • PROMPT ENGINEERING 18 / 20
+
+--- PAGE 19 ---
+11. Limites, sécurité et usage responsable
+• Hallucinations : un modèle peut produire des informations fausses ou des références inexistantes. Vérifier
+les éléments importants.
+• Biais : les réponses peuvent refléter des biais présents dans les données ou dans la formulation de la
+demande.
+• Confidentialité : ne pas coller des informations personnelles, confidentielles ou des données d’entreprise
+sans autorisation.
+• Droits d’auteur : respecter les règles de citation, de réutilisation et les consignes de l’établissement.
+• Dépendance : l’IA doit soutenir l’apprentissage, pas remplacer la compréhension ni la validation humaine.
+• Données et calculs : contrôler les résultats avec des outils adaptés lorsque la précision est importante.
+12. Synthèse du chapitre
+À faire À éviter
+Définir un objectif précis. Écrire une demande vague et attendre un résultat parfait.
+Fournir le contexte utile. Supposer que le modèle connaît la situation.
+Indiquer contraintes et format. Laisser la longueur et la structure au hasard.
+Utiliser des exemples si nécessaire. Fournir des exemples contradictoires ou non représentatifs.
+Décomposer les tâches complexes. Mélanger extraction, analyse et rédaction sans ordre.
+Itérer et vérifier. Considérer la première réponse comme forcément correcte.
+La formule à retenir : résultat attendu + contexte utile + tâche précise + contraintes cohérentes + format
+clair + vérification.
+Conclusion
+Le prompt engineering est une compétence pratique qui s’améliore avec l’expérience. Un utilisateur
+efficace sait décrire le résultat attendu, fournir les informations pertinentes, choisir une méthode adaptée,
+examiner la réponse et la corriger. La maîtrise ne repose pas sur des prompts interminables, mais sur la
+capacité à communiquer clairement et à évaluer de façon critique ce que l’IA produit.
+CHAPITRE 4 • PROMPT ENGINEERING 19 / 20
+
+--- PAGE 20 ---
+13. Références pédagogiques et ressources
+Les ressources suivantes ont servi à structurer et compléter ce support. Elles permettent d’approfondir les
+bonnes pratiques, les exemples guidés et les techniques avancées.
+1. OpenAI — Prompt engineering (documentation API)
+https://developers.openai.com/api/docs/guides/prompt-engineering
+Structure des instructions, rôles, contexte, few-shot et évaluation des prompts.
+2. OpenAI Help Center — Best practices for prompt engineering
+https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api
+Conseils de formulation claire et exemples de bonnes pratiques.
+3. Anthropic — Prompting best practices
+https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/prompt-templates-and-variable
+s
+Clarté, exemples, structure, format et vérification.
+4. Anthropic — 6 Techniques for Effective Prompt Engineering
+https://www-cdn.anthropic.com/62df988c101af71291b06843b63d39bbd600bed8.pdf
+Guide synthétique : consignes, exemples, décomposition et rôle.
+5. Schulhoff et al. (2024) — The Prompt Report: A Systematic Survey of Prompting Techniques
+https://arxiv.org/abs/2406.06608
+Revue systématique des techniques de prompting.
+6. Brown et al. (2020) — Language Models are Few-Shot Learners
+https://arxiv.org/abs/2005.14165
+Travail fondateur sur l’apprentissage en contexte et le few-shot.
+7. Kojima et al. (2022) — Large Language Models are Zero-Shot Reasoners
+https://arxiv.org/abs/2205.11916
+Étude sur le raisonnement zero-shot guidé par instruction.
+8. Wang et al. (2022) — Self-Consistency Improves Chain of Thought Reasoning in Language Models
+https://arxiv.org/abs/2203.11171
+Méthode de comparaison de plusieurs chemins de raisonnement.
+Support pédagogique en français • Chapitre 4 : L’art du Prompt Engineering • Version du 13 décembre 2026
+CHAPITRE 4 • PROMPT ENGINEERING 20 / 20

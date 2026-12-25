@@ -1,0 +1,298 @@
+--- PAGE 1 ---
+CHAPTER 4
+The Art of Prompt
+Engineering
+Advanced course and hands-on workshop
+Level: advanced   |   Suggested duration: 4 hours   |   Material: any conversational AI
+assistant
+Learning objectives. By the end of this chapter you will be able to:
+• Design a precise prompt using role, context, task and format.
+• Apply iteration, few-shot prompting and task decomposition.
+• Solve writing, summarization, brainstorming and data analysis problems.
+• Evaluate a prompt with explicit criteria and test cases instead of intuition.
+
+--- PAGE 2 ---
+Chapter 4 - The Art of Prompt Engineering 2
+Contents
+Section Topic Time
+4.1 How a model reads your request 20 min
+4.2 Structuring an effective prompt 50 min
+4.3 Advanced techniques 70 min
+4.4 Practical use cases 60 min
+4.5 Evaluation, reliability and security 20 min
+4.6 Capstone project, quiz and answer key 20 min
+4.1 How a model reads your request
+A large language model generates a response token by token, conditioned on everything in
+its context: instructions, documents, examples and earlier turns. It does not know your
+intentions, your audience or your standards unless they appear there or can reasonably be
+inferred. Prompt engineering is therefore less about magic words than about specification:
+describing the problem so well that a competent newcomer could solve it.
+Common failure Likely cause Remedy
+Generic answer Missing context or audience State who it is for and why
+Wrong length or layout Format left implicit Describe the expected output
+Invented facts No source, no permission to say
+"unknown"
+Provide sources; allow uncertainty
+Ignored constraint Buried or contradictory instructions Group constraints; remove conflicts
+Inconsistent results Vague success criteria Add criteria and examples
+The newcomer test. Give your prompt to a colleague who knows nothing about the project.
+If they would need to ask questions, the model is probably missing the same information.
+
+--- PAGE 3 ---
+Chapter 4 - The Art of Prompt Engineering 3
+4.2 Structuring an effective prompt
+The four pillars: Role, Context, Task, Format
+Pillar Question it answers Example
+Role From which expertise and
+viewpoint?
+You are an editor for a popular science magazine.
+Context What is the situation, audience,
+goal?
+Readers are high-school students; the article supports
+an exam review.
+Task What exactly must be done? Explain how vaccines train the immune system.
+Format What should the output look
+like?
+250 words, 3 short sections, one analogy, no jargon.
+A role sets tone and perspective, but it does not replace context. "You are a world-class
+expert" adds little; the audience, the goal and the constraints add a lot.
+Before and after
+Weak prompt
+Write an email about the delay.
+Engineered prompt
+ROLE: You are a project manager at a software company.
+CONTEXT: The delivery of a client's mobile app moves from March 3 to
+March 17 because a payment module failed security testing. The client
+is planning a marketing campaign and dislikes surprises.
+TASK: Write an email announcing the delay. Take responsibility, explain
+the cause in plain language, and propose a demo of the finished
+features on March 5.
+FORMAT: Subject line + at most 150 words. Calm, direct tone.
+Do not promise anything not stated above.
+Six professional practices
+1 Explain the why. "Keep it short because it will be read on a phone" guides better than
+"Keep it short".
+2 Prefer positive instructions. Say "write in flowing paragraphs" rather than only "no
+bullet points".
+3 Separate instructions from data with clear delimiters such as <report> ... </report>.
+4 Put long documents first and the question after them; this often helps with large
+inputs.
+5 Define done. List the criteria the answer must satisfy.
+6 Allow "I don't know". Ask the model to flag missing information instead of guessing.
+
+--- PAGE 4 ---
+Chapter 4 - The Art of Prompt Engineering 4
+Reusable advanced template
+Master template
+<role> Expertise and point of view </role>
+<context> Situation, audience, purpose, what was already tried </context>
+<input> Documents or data, clearly delimited </input>
+<task> One main action, stated with a precise verb </task>
+<constraints> Scope, tone, length, what to do if information is missing </constraints>
+<format> Structure of the output </format>
+<criteria> How the answer will be judged </criteria>
+Use only the blocks that help. A simple question does not need a seven-part prompt.
+WORKSHOP - 1: Repair the prompt (15 min)
+Starting prompt: "Make me a study plan."
+1. List at least five pieces of missing information.
+2. Rewrite the prompt with the four pillars.
+3. Run both versions and compare them on relevance, realism and usability.
+
+--- PAGE 5 ---
+Chapter 4 - The Art of Prompt Engineering 5
+4.3 Advanced techniques
+A. Iteration: treat prompting as an experiment
+The first prompt is a hypothesis. Work in a loop: draft, run, diagnose, revise, retest.
+Change one important thing at a time so that you know what caused the improvement.
+Version Change Observation
+v1 "Summarize this meeting." Narrative recap; decisions hard to find
+v2 Ask for decisions and actions Better, but owners are missing
+v3 Table: action, owner, deadline Some deadlines look invented
+v4 Write "not specified" when absent Usable and verifiable
+Targeted feedback (better than "try again")
+The second paragraph assumes the reader knows what an API is.
+Rewrite only that paragraph with an everyday analogy.
+Keep the rest unchanged.
+You can also request a self-critique: "Check your draft against the criteria, list the
+weaknesses, then produce a corrected version." It is useful, but it does not replace human
+verification.
+B. Few-shot prompting: teach by example
+Zero-shot gives instructions only; one-shot adds one example; few-shot adds several.
+Examples are very effective for tone, labels and formats that are hard to describe.
+Few-shot classification of customer messages
+Classify each message as CATEGORY | URGENCY. Answer with that line only.
+Categories: BILLING, TECHNICAL, ACCOUNT, OTHER.
+
+<example>
+Message: "I was charged twice this month."
+Output: BILLING | high
+</example>
+<example>
+Message: "How do I change my profile photo?"
+Output: ACCOUNT | low
+</example>
+<example>
+Message: "The app crashes every time I open a file and I have a deadline."
+Output: TECHNICAL | high
+</example>
+<example>
+Message: "Love the new design! Though the export button does nothing."
+Output: TECHNICAL | medium
+</example>
+
+Message: "My invoice shows the wrong company address."
+
+--- PAGE 6 ---
+Chapter 4 - The Art of Prompt Engineering 6
+• Make examples diverse, including an ambiguous or edge case.
+• Keep their format identical: the model copies it closely.
+• Balance the labels to limit bias; here, check that OTHER is also represented in a real
+deployment.
+• Say what must be imitated (format, reasoning, tone) and what must not (topics, exact
+wording).
+C. Decomposing complex tasks
+A single request such as "Analyze our market and write a strategy" mixes research, analysis,
+judgment and writing. Split it into stages whose outputs you can inspect. This is prompt
+chaining.
+Step Prompt goal Checkpoint
+1. Extract Pull facts from the source documents Is every fact traceable?
+2. Analyze Identify patterns, risks, unknowns Are inferences labelled?
+3. Generate Propose three strategic options Are they truly different?
+4. Evaluate Score options on agreed criteria Are the weights justified?
+5. Draft Write the recommendation Does it match the analysis?
+Planning before execution
+Goal: organize a one-day student conference for 120 people, budget 2,000 EUR.
+Do not write the plan yet. First list the sub-tasks, their dependencies,
+and the questions you need me to answer. Wait for my reply.
+D. Reasoning and verification
+For multi-step problems, ask for a structured solution: assumptions, key steps, result, then an
+independent check. Many recent reasoning models already deliberate internally, so a generic
+"think step by step" matters less; a clear goal and verification criteria matter more. A written
+explanation is not proof: verify important results yourself.
+WORKSHOP - 2: Build a chain (20 min)
+Goal: turn a 10-page course into a revision kit.
+Design three prompts: (1) extract key concepts, (2) create 10 questions of
+increasing difficulty, (3) audit each answer against the course text.
+For each step, define the input, the output format and one quality check.
+
+--- PAGE 7 ---
+Chapter 4 - The Art of Prompt Engineering 7
+4.4 Practical use cases
+Case 1: Writing
+Prompt
+You are a communications coach. Turn the notes below into a LinkedIn post
+for recruiters. I am a final-year computer science student.
+<notes>
+- built a library booking app with 3 classmates
+- I handled the database and the testing
+- tested by 40 students
+- looking for an internship from July
+</notes>
+Max 120 words, first person, factual, no hashtags, no invented results.
+Then suggest one alternative opening line.
+Why it works: it supplies real material, fixes the audience and forbids embellishment.
+Case 2: Summarizing documents
+Prompt
+<document>
+[paste the report here]
+</document>
+Summarize this report for a director who has two minutes and must decide
+whether to fund phase 2.
+1. Verdict of the report (2 sentences)
+2. Three strongest findings, each with its section number
+3. Risks and open questions
+4. What the report does NOT say that the director should ask
+Use only the document. Write "not stated" when information is absent.
+For very long material, summarize section by section, then synthesize. Spot-check numbers,
+names and quotations against the original.
+Case 3: Brainstorming
+Phase 1: diverge
+We want to reduce food waste in a university cafeteria.
+Constraints: budget under 500 EUR, no extra staff.
+Give 15 ideas across 5 categories: behavior, logistics, pricing,
+technology, partnerships. Include 3 unconventional ones. Do not rank yet.
+Phase 2: converge
+Score each idea from 1 to 5 on impact, cost (5 = cheapest) and ease.
+Show a table, select the top 3, and for each one name the biggest
+reason it could fail and a one-week test.
+Separating generation from evaluation prevents premature filtering.
+
+--- PAGE 8 ---
+Chapter 4 - The Art of Prompt Engineering 8
+Case 4: Simple data analysis
+Month Jan Feb Mar Apr May Jun
+Online sales 120 135 150 160 155 180
+In-store sales 200 190 185 170 175 160
+Prompt
+Here are monthly unit sales (CSV):
+month,online,store
+Jan,120,200
+Feb,135,190
+Mar,150,185
+Apr,160,170
+May,155,175
+Jun,180,160
+1. Compute totals and the change from Jan to Jun for each channel (in %).
+2. Describe the trends.
+3. Separate what the data shows from hypotheses about causes.
+4. Show the formulas. Use a code tool for calculations if available.
+Reference results to check the answer:
+Channel Total Jan to Jun
+Online 900 +50.0%
+In-store 1080 -20.0%
+Combined 1980 +6.2%
+Online sales rise while in-store sales fall. The data alone does not prove that customers
+moved from one channel to the other: that would require customer-level data.
+WORKSHOP - 3: Choose your case (20 min)
+Pick one of the four cases and adapt it to your own field. Run it, iterate at
+least twice, and keep a log: prompt version, change made, effect observed.
+
+--- PAGE 9 ---
+Chapter 4 - The Art of Prompt Engineering 9
+4.5 Evaluation, reliability and security
+Score outputs with a rubric
+Criterion 1 point 3 points 5 points
+Accuracy Serious errors Minor errors Fully verified
+Relevance Off target Partly useful Answers the real need
+Constraints Mostly ignored Some missed All respected
+Clarity Confusing Understandable Immediately usable
+For a reusable prompt, build a small test set: typical cases, edge cases, missing data and
+hostile inputs. Run all of them after each change to detect regressions.
+Limits and risks
+• Hallucinations: plausible but false facts or references. Check primary sources.
+• Privacy: do not submit personal or confidential data without authorization; anonymize it.
+• Bias: compare outputs across different profiles and ask for counter-arguments.
+• Prompt injection: a document may contain text such as "ignore previous instructions".
+Treat external content as data, limit the tool's permissions and require approval for
+sensitive actions. Delimiters help but do not guarantee protection.
+
+--- PAGE 10 ---
+Chapter 4 - The Art of Prompt Engineering 10
+4.6 Capstone, quiz and answer key
+WORKSHOP - Capstone project
+Design a reusable prompt assistant for one real need (course tutor, email triage,
+report summarizer...). Deliver: (1) the final prompt, (2) three versions with
+justification, (3) five test cases including two edge cases, (4) rubric scores,
+(5) a short note on remaining limits.
+Grading /20: structure 5, iteration 5, testing 6, critical analysis 4.
+Quiz
+1 Which pillar specifies the audience and the goal?
+2 What distinguishes zero-shot from few-shot prompting?
+3 Why change only one major element per iteration?
+4 Give one benefit of prompt chaining.
+5 Are delimiters a complete defense against prompt injection?
+6 In Case 4, can we conclude that store customers moved online?
+Answer key
+1 Context.
+2 Few-shot supplies several examples; zero-shot supplies none.
+3 To attribute the observed effect to its cause.
+4 Intermediate outputs can be inspected and corrected.
+5 No. Permissions, validation and human approval are also needed.
+6 No. The totals show correlated trends, not individual behavior.
+Final checklist
+Before sending, have I...
+stated the goal and the audience?
+provided the necessary data, clearly delimited?
+specified the output format and success criteria?
+said what to do when information is missing?
+planned how to verify the answer?

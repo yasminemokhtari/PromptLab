@@ -124,15 +124,18 @@ def evaluate_diagnostic(answers):
 
     score = round((correct / total) * 100)
 
-    if score < 40:
-        level = "Débutant"
-        description = "Tu dois consolider les fondamentaux du Prompt Engineering."
-    elif score < 75:
-        level = "Intermédiaire"
-        description = "Tu maîtrises certaines bases, mais plusieurs techniques méritent d'être approfondies."
+    if score < 75:
+        level = "Beginner"
+        description = (
+            "Tu vas apprendre les fondamentaux et développer "
+            "progressivement tes compétences en Prompt Engineering."
+        )
     else:
-        level = "Avancé"
-        description = "Tu possèdes de bonnes bases. Tu peux approfondir les techniques avancées et leur application."
+        level = "Advanced"
+        description = (
+            "Tu possèdes déjà de bonnes bases. Tu peux approfondir "
+            "les techniques avancées du Prompt Engineering."
+        )
 
     strengths = []
     weaknesses = []

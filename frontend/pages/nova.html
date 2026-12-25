@@ -1,0 +1,505 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ask Nova | PromptLab</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: #F4F8FF;
+            color: #172B4D;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .app {
+            max-width: 1250px;
+            height: 100vh;
+            min-height: 650px;
+            margin: auto;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0 22px;
+            border-bottom: 1px solid #25373d;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 19px;
+            margin: 0;
+        }
+
+        .brand small {
+    color: #8A9BB2;
+    font-size: 11px;
+}
+
+.back-link {
+    color: #3972E8;
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.3s ease;
+}
+
+.back-link:hover {
+    color: #35B9CF;
+}
+
+.nova-orb {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    color: #FFFFFF;
+    background: radial-gradient(
+        circle at 35% 30%,
+        #B9E8FF,
+        #3972E8 55%,
+        #2458B8
+    );
+    box-shadow: 0 0 25px rgba(57, 114, 232, 0.25);
+    animation: float 3s ease-in-out infinite;
+}
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .chat-layout {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    flex: 1;
+    min-height: 0;
+    margin-top: 22px;
+    background: #FFFFFF;
+    border: 1px solid #D5E3F5;
+    border-radius: 17px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(57, 114, 232, 0.08);
+}
+
+.chat-sidebar {
+    background: #FFFFFF;
+    padding: 24px 18px;
+    border-right: 1px solid #D5E3F5;
+}
+
+.eyebrow {
+    color: #3972E8;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.chat-sidebar h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    color: #172B4D;
+    margin: 12px 0 22px;
+}
+
+.new-chat {
+    width: 100%;
+    background: #3972E8;
+    border: 1px solid #3972E8;
+    color: #FFFFFF;
+    padding: 12px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.new-chat:hover {
+    background: #2458B8;
+    border-color: #2458B8;
+    box-shadow: 0 5px 15px rgba(57, 114, 232, 0.2);
+    transform: translateY(-2px);
+}
+
+.sidebar-note {
+    margin-top: 30px;
+    padding: 15px;
+    border-radius: 10px;
+    background: #EDF4FF;
+    border: 1px solid #D5E3F5;
+    color: #64748B;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.sidebar-note strong {
+    color: #2458B8;
+}
+
+.chat-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    background: #F8FAFF;
+}
+
+.chat-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 25px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #D5E3F5;
+}
+
+        .chat-heading h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 19px;
+            margin: 0 0 5px;
+        }
+
+        .chat-heading p {
+            margin: 0;
+            color: #64748B;
+            font-size: 12px;
+        }
+
+        .online-dot {
+    width: 7px;
+    height: 7px;
+    display: inline-block;
+    border-radius: 50%;
+    background: #35B9CF;
+    margin-right: 5px;
+    box-shadow: 0 0 8px rgba(53, 185, 207, 0.35);
+}
+
+        .messages {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #A9C5F0 #F4F8FF;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+        .welcome {
+            text-align: center;
+            max-width: 570px;
+            margin: auto;
+        }
+
+        .welcome .nova-orb {
+            width: 76px;
+            height: 76px;
+            font-size: 36px;
+            margin: 0 auto 20px;
+        }
+
+        .welcome h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #91a5a5;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .suggestions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .suggestion {
+    background: #FFFFFF;
+    border: 1px solid #D5E3F5;
+    color: #64748B;
+    border-radius: 10px;
+    padding: 13px;
+    text-align: left;
+    cursor: pointer;
+    font-size: 12px;
+    line-height: 1.5;
+    transition: all 0.3s ease;
+}
+
+        .suggestion:hover {
+    border-color: #3972E8;
+    color: #2458B8;
+    background: #EDF4FF;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(57, 114, 232, 0.10);
+}
+
+        .message {
+            max-width: 78%;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+
+        .message.user {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: #EDF4FF;
+    color: #3972E8;
+    border: 1px solid #D5E3F5;
+}
+
+        .message.user .message-avatar {
+    background: #3972E8;
+    color: #FFFFFF;
+    border: 1px solid #2458B8;
+}
+
+.message-content {
+    padding: 13px 16px;
+    background: #FFFFFF;
+    border: 1px solid #D5E3F5;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #172B4D;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    box-shadow: 0 3px 12px rgba(57, 114, 232, 0.05);
+}
+
+        .message.user .message-content {
+    background: #EDF4FF;
+    border-color: #C5D9F5;
+    color: #2458B8;
+}
+
+.composer {
+    padding: 18px 22px 12px;
+    background: #FFFFFF;
+    border-top: 1px solid #D5E3F5;
+}
+
+.input-area {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    padding: 10px;
+    background: #F8FAFF;
+    border: 1px solid #D5E3F5;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.input-area:focus-within {
+    border-color: #3972E8;
+    box-shadow: 0 0 0 3px rgba(57, 114, 232, 0.12);
+}
+
+        textarea {
+            flex: 1;
+            min-width: 0;
+            resize: none;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #e7eeee;
+            font: inherit;
+            font-size: 13px;
+            padding: 9px;
+            max-height: 120px;
+        }
+
+        textarea::placeholder { color: #708585; }
+
+        .send-button {
+    background: #3972E8;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 9px;
+    padding: 11px 16px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 10px rgba(57, 114, 232, 0.15);
+}
+
+.send-button:hover {
+    background: #2458B8;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(57, 114, 232, 0.22);
+}
+
+.send-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+        .disclaimer {
+            text-align: center;
+            color: #6f8583;
+            font-size: 10px;
+            margin-top: 10px;
+        }
+
+        @media(max-width: 750px) {
+            .chat-layout { grid-template-columns: 1fr; }
+            .chat-sidebar { display: none; }
+            .app { padding: 12px; }
+            .messages { padding: 18px; }
+            .message { max-width: 95%; }
+            .suggestions { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="nova-orb">✳</div>
+            <div>
+                <h2>Nova</h2>
+                <small>Your PromptLab learning companion</small>
+            </div>
+        </div>
+
+        <a href="../index.html" class="back-link">← Dashboard</a>
+    </header>
+
+    <main class="chat-layout">
+
+        <aside class="chat-sidebar">
+            <div class="eyebrow">YOUR AI TUTOR</div>
+            <h3>Ask. Learn. Improve.</h3>
+
+            <button class="new-chat" id="new-chat">
+                + New conversation
+            </button>
+
+            <div class="sidebar-note">
+                <strong>✦ Learning with Nova</strong>
+                <p>
+                    Ask questions, explore Prompt Engineering concepts
+                    and get guidance as you develop your skills.
+                </p>
+            </div>
+        </aside>
+
+        <section class="chat-main">
+
+            <header class="chat-heading">
+                <div class="nova-orb">✳</div>
+                <div>
+                    <h1>Ask Nova</h1>
+                    <p><span class="online-dot"></span>AI learning assistant · RAG connected</p>
+                </div>
+            </header>
+
+            <div class="messages" id="messages">
+
+                <div class="welcome" id="welcome">
+                    <div class="nova-orb">✳</div>
+
+                    <h2>Hello! I'm Nova.</h2>
+
+                    <p>
+                        Welcome to PromptLab! I'm here to help you
+                        understand Prompt Engineering, practice
+                        your skills and explore new ideas.
+                    </p>
+
+                    <p>What would you like to learn today?</p>
+
+                    <div class="suggestions">
+                        <button class="suggestion">
+                            What is Prompt Engineering?
+                        </button>
+
+                        <button class="suggestion">
+                            Explain the five elements of a prompt.
+                        </button>
+
+                        <button class="suggestion">
+                            How can I improve my prompts?
+                        </button>
+
+                        <button class="suggestion">
+                            Give me a practical exercise.
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <form class="composer" id="chat-form">
+
+                <div class="input-area">
+                    <textarea
+                        id="user-input"
+                        rows="1"
+                        placeholder="Ask Nova anything about Prompt Engineering..."
+                    ></textarea>
+
+                    <button class="send-button" type="submit" id="send-btn">
+                        Send ↑
+                    </button>
+                </div>
+
+                <div class="disclaimer">
+                    Nova uses your PromptLab course materials to provide source-grounded answers.
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../js/nova.js" defer></script>
+
+</body>
+</html>

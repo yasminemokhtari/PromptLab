@@ -1,0 +1,532 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prompt Playground | PromptLab</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+    margin: 0;
+    background: #F4F8FF;
+    color: #172B4D;
+    font-family: 'DM Sans', sans-serif;
+}
+
+        .playground {
+            max-width: 1450px;
+            margin: auto;
+            padding: 38px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            gap: 20px;
+        }
+
+        .topbar h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 34px;
+            margin: 8px 0;
+        }
+
+        .eyebrow {
+    color: #3972E8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+}
+
+.subtitle {
+    color: #64748B;
+    line-height: 1.7;
+}
+
+.back-link {
+    color: #3972E8;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.back-link:hover {
+    color: #2458B8;
+}
+
+        .workspace {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(300px, .8fr);
+            gap: 24px;
+            align-items: start;
+        }
+
+        .panel {
+    background: #FFFFFF;
+    border: 1px solid #D5E3F5;
+    border-radius: 17px;
+    padding: 25px;
+    box-shadow: 0 5px 18px rgba(57, 114, 232, 0.06);
+}
+
+        .panel h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 20px;
+            margin-top: 0;
+        }
+
+        .field {
+            margin-top: 23px;
+        }
+
+        .field label {
+            display: block;
+            margin-bottom: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #d8e5e2;
+        }
+
+        .field small {
+            color: #829797;
+            font-size: 12px;
+            display: block;
+            margin-top: 7px;
+        }
+
+        input,
+textarea,
+select {
+    width: 100%;
+    box-sizing: border-box;
+    background: #FFFFFF;
+    border: 1px solid #D5E3F5;
+    border-radius: 9px;
+    padding: 13px 14px;
+    color: #172B4D;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: #3972E8;
+    box-shadow: 0 0 0 3px rgba(57, 114, 232, 0.12);
+}
+
+        textarea {
+            min-height: 105px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .button-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        .action-button {
+    border: none;
+    border-radius: 9px;
+    padding: 12px 17px;
+    background: #3972E8;
+    color: #FFFFFF;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 13px;
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+.action-button:hover {
+    background: #2458B8;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(57, 114, 232, 0.18);
+}
+
+        .secondary-button {
+    background: #EDF4FF;
+    color: #2458B8;
+    border: 1px solid #D5E3F5;
+    transition: all 0.3s ease;
+}
+
+.secondary-button:hover {
+    background: #E1ECFF;
+    border-color: #3972E8;
+    transform: translateY(-2px);
+}
+
+.output-box {
+    min-height: 310px;
+    padding: 20px;
+    background: #FFFFFF;
+    border: 1px solid #D5E3F5;
+    border-radius: 12px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: #172B4D;
+    font-size: 14px;
+    line-height: 1.8;
+    box-shadow: 0 4px 15px rgba(57, 114, 232, 0.05);
+}
+
+.output-placeholder {
+    color: #8A9BB2;
+}
+
+        .output-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .output-heading span {
+    color: #3972E8;
+    font-size: 11px;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+.tips {
+    margin-top: 22px;
+    padding: 17px;
+    background: #EDF4FF;
+    border-left: 3px solid #3972E8;
+    border-radius: 8px;
+}
+
+.tips p {
+    color: #64748B;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+        .templates {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .template-button {
+    background: #FFFFFF;
+    border: 1px solid #D5E3F5;
+    border-radius: 20px;
+    padding: 8px 12px;
+    color: #64748B;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.template-button:hover {
+    border-color: #3972E8;
+    color: #2458B8;
+    background: #EDF4FF;
+}
+
+.status {
+    color: #3972E8;
+    font-size: 12px;
+    min-height: 18px;
+    margin-top: 12px;
+}
+
+        @media(max-width: 850px) {
+            .workspace { grid-template-columns: 1fr; }
+            .playground { padding: 22px; }
+        }
+
+        @media(max-width: 550px) {
+            .two-columns { grid-template-columns: 1fr; }
+            .topbar { align-items: flex-start; flex-direction: column; }
+            .topbar h1 { font-size: 28px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="playground">
+
+    <header class="topbar">
+        <div>
+            <div class="eyebrow">EXPERIMENT · CREATE · IMPROVE</div>
+            <h1>Prompt Playground</h1>
+            <p class="subtitle">
+                Turn your ideas into clear, structured and effective prompts.
+            </p>
+        </div>
+
+        <a href="../index.html" class="back-link">← Back to Dashboard</a>
+    </header>
+
+    <section class="workspace">
+
+        <!-- PROMPT BUILDER -->
+
+        <div class="panel">
+
+            <h2>Build your prompt</h2>
+
+            <p class="subtitle">
+                Define the different elements of your instruction.
+            </p>
+
+            <div class="field">
+                <label for="role">1. Role</label>
+                <input id="role" type="text"
+                    placeholder="Example: Act as an electronics teacher">
+            </div>
+
+            <div class="field">
+                <label for="context">2. Context</label>
+                <textarea id="context"
+                    placeholder="Describe the background or situation..."></textarea>
+            </div>
+
+            <div class="field">
+                <label for="task">3. Task</label>
+                <textarea id="task"
+                    placeholder="What exactly should the AI do?"></textarea>
+            </div>
+
+            <div class="two-columns">
+
+                <div class="field">
+                    <label for="constraints">4. Constraints</label>
+                    <textarea id="constraints"
+                        placeholder="Length, language, rules..."></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="format">5. Output format</label>
+                    <select id="format">
+                        <option value="">Choose a format</option>
+                        <option value="A structured paragraph">Paragraph</option>
+                        <option value="A bullet-point list">Bullet points</option>
+                        <option value="A numbered step-by-step guide">Step-by-step guide</option>
+                        <option value="A table">Table</option>
+                        <option value="A JSON object">JSON</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="button-row">
+                <button class="action-button" id="generate-btn">
+                    Generate prompt ↗
+                </button>
+
+                <button class="action-button secondary-button" id="clear-btn">
+                    Clear
+                </button>
+            </div>
+
+            <div class="status" id="builder-status" aria-live="polite"></div>
+
+            <div class="field">
+                <label>Quick templates</label>
+                <div class="templates">
+                    <button class="template-button" data-template="explain">
+                        Explain a concept
+                    </button>
+                    <button class="template-button" data-template="summarize">
+                        Summarize a text
+                    </button>
+                    <button class="template-button" data-template="brainstorm">
+                        Brainstorm ideas
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- PROMPT PREVIEW -->
+
+        <div class="panel">
+
+            <div class="output-heading">
+                <h2>Prompt preview</h2>
+                <span>YOUR PROMPT</span>
+            </div>
+
+            <div class="output-box" id="output">
+                <span class="output-placeholder">
+                    Your structured prompt will appear here.
+
+                    Start by filling in the fields on the left.
+                </span>
+            </div>
+
+            <div class="button-row">
+                <button class="action-button" id="copy-btn">
+                    Copy prompt
+                </button>
+            </div>
+
+            <div class="status" id="copy-status" aria-live="polite"></div>
+
+            <div class="tips">
+                <strong>Prompt Engineering tip ✦</strong>
+                <p>
+                    A good prompt combines a clear role, relevant context,
+                    a specific task, constraints and an expected output format.
+                    Review your instructions before submitting them to an AI.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+    const fields = {
+        role: document.getElementById("role"),
+        context: document.getElementById("context"),
+        task: document.getElementById("task"),
+        constraints: document.getElementById("constraints"),
+        format: document.getElementById("format")
+    };
+
+    const output = document.getElementById("output");
+    const builderStatus = document.getElementById("builder-status");
+    const copyStatus = document.getElementById("copy-status");
+
+    function buildPrompt() {
+        const sections = [];
+
+        if (fields.role.value.trim()) {
+            sections.push("ROLE:\n" + fields.role.value.trim());
+        }
+
+        if (fields.context.value.trim()) {
+            sections.push("CONTEXT:\n" + fields.context.value.trim());
+        }
+
+        if (fields.task.value.trim()) {
+            sections.push("TASK:\n" + fields.task.value.trim());
+        }
+
+        if (fields.constraints.value.trim()) {
+            sections.push("CONSTRAINTS:\n" + fields.constraints.value.trim());
+        }
+
+        if (fields.format.value) {
+            sections.push("OUTPUT FORMAT:\n" + fields.format.value);
+        }
+
+        return sections.join("\n\n");
+    }
+
+    document.getElementById("generate-btn").addEventListener("click", () => {
+        const prompt = buildPrompt();
+
+        if (!fields.task.value.trim()) {
+            builderStatus.textContent =
+                "Please describe the task before generating your prompt.";
+            return;
+        }
+
+        output.textContent = prompt;
+        builderStatus.textContent = "Your prompt has been generated successfully.";
+        copyStatus.textContent = "";
+    });
+
+    document.getElementById("clear-btn").addEventListener("click", () => {
+        Object.values(fields).forEach(field => field.value = "");
+
+        output.innerHTML =
+            '<span class="output-placeholder">Your structured prompt will appear here.</span>';
+
+        builderStatus.textContent = "";
+        copyStatus.textContent = "";
+    });
+
+    document.getElementById("copy-btn").addEventListener("click", async () => {
+        const prompt = output.innerText.trim();
+
+        if (!prompt || prompt.includes("Your structured prompt will appear here.")) {
+            copyStatus.textContent = "Generate a prompt first.";
+            return;
+        }
+
+        try {
+            await navigator.clipboard.writeText(prompt);
+            copyStatus.textContent = "Prompt copied successfully!";
+        } catch (error) {
+            copyStatus.textContent =
+                "Copy unavailable. Select and copy the prompt manually.";
+        }
+    });
+
+    const templates = {
+        explain: {
+            role: "Act as an experienced teacher.",
+            context: "The learner is discovering a new technical concept.",
+            task: "Explain the concept clearly and provide practical examples.",
+            constraints: "Use simple language. Define technical terms.",
+            format: "A structured paragraph"
+        },
+
+        summarize: {
+            role: "Act as an academic assistant.",
+            context: "The learner needs to understand a long text.",
+            task: "Summarize the main ideas and identify the key concepts.",
+            constraints: "Keep the summary concise and preserve important information.",
+            format: "A bullet-point list"
+        },
+
+        brainstorm: {
+            role: "Act as a creative innovation consultant.",
+            context: "A student is exploring a new project idea.",
+            task: "Generate original ideas and suggest practical ways to develop them.",
+            constraints: "Provide diverse, realistic and actionable suggestions.",
+            format: "A numbered step-by-step guide"
+        }
+    };
+
+    document.querySelectorAll(".template-button").forEach(button => {
+        button.addEventListener("click", () => {
+            const template = templates[button.dataset.template];
+
+            Object.keys(template).forEach(key => {
+                fields[key].value = template[key];
+            });
+
+            builderStatus.textContent =
+                "Template loaded. You can customize it before generating.";
+        });
+    });
+</script>
+
+</body>
+</html>

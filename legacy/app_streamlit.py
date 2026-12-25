@@ -1,6 +1,7 @@
 
 import streamlit as st
-
+from scripts.lessons import LESSONS
+from scripts.lesson_ui import render_nova_intro
 from scripts.diagnostic import (
     DIAGNOSTIC_QUESTIONS,
     evaluate_diagnostic,
@@ -42,6 +43,17 @@ st.markdown("""
 
 
 # ==========================================
+
+# ==========================================
+# GLOBAL THEME
+# ==========================================
+with open("assets/theme.css", "r", encoding="utf-8") as theme_file:
+    st.markdown(
+        f"<style>{theme_file.read()}</style>",
+        unsafe_allow_html=True,
+    )
+
+
 # 3. INITIALISATION
 # ==========================================
 
@@ -59,10 +71,114 @@ if "diagnostic_answers" not in st.session_state:
 if "diagnostic_result" not in st.session_state:
     st.session_state.diagnostic_result = None
 
+if "current_question_index" not in st.session_state:
+    st.session_state.current_question_index = 0
 
 # ==========================================
 # 4. AFFICHAGE DES SOURCES
 # ==========================================
+
+# ==========================================
+# 3.1. NOVA — ÉCRAN DE BIENVENUE
+# ==========================================
+
+if "onboarding_complete" not in st.session_state:
+    st.session_state.onboarding_complete = False
+
+if "nova_voice" not in st.session_state:
+    st.session_state.nova_voice = "Voix féminine"
+
+if "navigation" not in st.session_state:
+    st.session_state.navigation = "🏠 Accueil"
+if "selected_lesson" not in st.session_state:
+    st.session_state.selected_lesson = None
+
+if "lesson_quiz_answers" not in st.session_state:
+    st.session_state.lesson_quiz_answers = {}
+
+if "lesson_quiz_submitted" not in st.session_state:
+    st.session_state.lesson_quiz_submitted = {}
+if not st.session_state.onboarding_complete:
+
+    st.markdown("""
+    <style>
+    .nova-container {
+        display: flex;
+        justify-content: center;
+        margin: 35px 0 25px 0;
+    }
+    .nova-orb {
+        width: 145px;
+        height: 145px;
+        border-radius: 42%;
+        background: linear-gradient(135deg, #DCEBE2, #A8D5B8, #174C3C);
+        box-shadow: 0 0 30px rgba(23,76,60,0.18);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 22px;
+        animation: nova-float 3s ease-in-out infinite;
+    }
+    .nova-eye {
+        width: 13px;
+        height: 22px;
+        background: white;
+        border-radius: 50%;
+        box-shadow: 0 0 8px rgba(255,255,255,0.7);
+    }
+    @keyframes nova-float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+    </style>
+    <div class="nova-container">
+        <div class="nova-orb">
+            <div class="nova-eye"></div>
+            <div class="nova-eye"></div>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    _, center, _ = st.columns([1, 2, 1])
+
+    with center:
+        st.markdown(
+            "<h1 style='text-align:center;color:#174C3C'>"
+            "Hi! I'm Nova</h1>",
+            unsafe_allow_html=True
+        )
+
+        st.markdown(
+            "<p style='text-align:center'>"
+            "Ton compagnon d'apprentissage intelligent. "
+            "Ensemble, nous allons progresser à ton rythme."
+            "</p>",
+            unsafe_allow_html=True
+        )
+
+        st.write("")
+        st.markdown("**Choisis la voix de Nova :**")
+
+        voice = st.radio(
+            "Voix",
+            ["Voix féminine", "Voix masculine"],
+            horizontal=True,
+            key="nova_voice",
+            label_visibility="collapsed"
+        )
+
+        st.write("")
+
+        if st.button(
+            "Commencer mon apprentissage",
+            type="primary",
+            use_container_width=True
+        ):
+            st.session_state.onboarding_complete = True
+            st.session_state.navigation = "📝 Diagnostic"
+            st.rerun()
+
+    st.stop()
 
 def display_sources(sources, show_text=True):
 
@@ -164,7 +280,8 @@ with st.sidebar:
             "📝 Diagnostic",
             "🗺️ Mon parcours",
             "🤖 Tuteur IA",
-        ]
+        ],
+        key="navigation"
     )
 
     st.divider()
@@ -247,8 +364,8 @@ if page == "🏠 Accueil":
             st.rerun()
 
     else:
-        result = st.session_state.diagnostic_result
 
+        result = st.session_state.diagnostic_result
         st.success(
             f"Ton niveau estimé : {result['level']} "
             f"({result['score']} %)"
@@ -263,81 +380,126 @@ if page == "🏠 Accueil":
 # 7. DIAGNOSTIC
 # ==========================================
 
+# ==========================================
+# 7. DIAGNOSTIC — UNE QUESTION À LA FOIS
+# ==========================================
+
 elif page == "📝 Diagnostic":
 
-    st.title("📝 Diagnostic initial")
+    st.title("📝 Diagnostic avec Nova")
 
-    st.write(
-        "Réponds aux huit questions suivantes pour "
-        "évaluer tes connaissances en Prompt Engineering."
-    )
-
-    st.progress(
-        len(st.session_state.diagnostic_answers)
-        / len(DIAGNOSTIC_QUESTIONS)
-    )
-
-    with st.form("diagnostic_form"):
-
-        answers = {}
-
-        for question in DIAGNOSTIC_QUESTIONS:
-
-            st.markdown(
-                f"**Question {question['id']} — "
-                f"{question['theme']}**"
-            )
-
-            st.write(question["question"])
-
-            previous_answer = st.session_state.diagnostic_answers.get(
-                question["id"]
-            )
-
-            selected = st.radio(
-                "Choisis une réponse :",
-                options=list(range(len(question["options"]))),
-                format_func=lambda x, opts=question["options"]: opts[x],
-                index=previous_answer,
-                key=f"question_{question['id']}",
-                label_visibility="collapsed"
-            )
-
-            answers[question["id"]] = selected
-
-            st.divider()
-
-        submitted = st.form_submit_button(
-            "Valider mes réponses",
-            type="primary",
-            use_container_width=True
-        )
-
-    if submitted:
-
-        st.session_state.diagnostic_answers = answers
-
-        result = evaluate_diagnostic(answers)
-
-        st.session_state.diagnostic_result = result
-
-        st.success("Diagnostic terminé !")
-
-        st.rerun()
+    questions = DIAGNOSTIC_QUESTIONS
+    total_questions = len(questions)
 
     if st.session_state.diagnostic_result is not None:
 
-        if st.button("Recommencer le diagnostic"):
+        result = st.session_state.diagnostic_result
 
+        st.success("Bravo ! Ton diagnostic est terminé.")
+
+        st.metric("Ton score", f"{result['score']} %")
+        st.metric("Ton niveau", result["level"])
+
+        if st.button("Recommencer le diagnostic"):
             st.session_state.diagnostic_answers = {}
             st.session_state.diagnostic_result = None
+            st.session_state.current_question_index = 0
 
-            for question in DIAGNOSTIC_QUESTIONS:
+            for question in questions:
                 key = f"question_{question['id']}"
                 if key in st.session_state:
                     del st.session_state[key]
 
             st.rerun()
+
+    else:
+
+        current_index = st.session_state.current_question_index
+
+        st.progress((current_index + 1) / total_questions)
+
+        st.caption(
+            f"Question {current_index + 1} sur {total_questions}"
+        )
+
+        question = questions[current_index]
+        question_id = question["id"]
+
+        st.subheader(f"🎯 {question['theme']}")
+
+        st.write(question["question"])
+
+        previous_answer = st.session_state.diagnostic_answers.get(
+            question_id
+        )
+
+        selected = st.radio(
+            "Choisis une réponse :",
+            options=list(range(len(question["options"]))),
+            format_func=lambda x, opts=question["options"]: opts[x],
+            index=previous_answer,
+            key=f"question_{question_id}"
+        )
+
+        st.divider()
+
+        col1, col2 = st.columns(2)
+
+        with col1:
+
+            if st.button(
+                "← Précédent",
+                disabled=(current_index == 0),
+                use_container_width=True
+            ):
+                if selected is not None:
+                    st.session_state.diagnostic_answers[question_id] = selected
+
+                st.session_state.current_question_index -= 1
+                st.rerun()
+
+        with col2:
+
+            if current_index < total_questions - 1:
+
+                if st.button(
+                    "Suivant →",
+                    type="primary",
+                    use_container_width=True
+                ):
+
+                    if selected is None:
+                        st.warning("Choisis une réponse avant de continuer.")
+
+                    else:
+                        st.session_state.diagnostic_answers[question_id] = selected
+                        st.session_state.current_question_index += 1
+                        st.rerun()
+
+            else:
+
+                if st.button(
+                    "Terminer le diagnostic ✓",
+                    type="primary",
+                    use_container_width=True
+                ):
+
+                    if selected is None:
+                        st.warning("Choisis une réponse avant de terminer.")
+
+                    else:
+                        st.session_state.diagnostic_answers[question_id] = selected
+
+                        if len(st.session_state.diagnostic_answers) != total_questions:
+                            st.warning("Certaines questions restent sans réponse.")
+
+                        else:
+                            result = evaluate_diagnostic(
+                                st.session_state.diagnostic_answers
+                            )
+
+                            st.session_state.diagnostic_result = result
+                            st.rerun()
 
 
 # ==========================================
@@ -423,53 +585,28 @@ elif page == "🗺️ Mon parcours":
 
         st.subheader("🚀 Ton parcours recommandé")
 
-        modules = {
-            "Fondamentaux": (
-                "Comprendre le Prompt Engineering, "
-                "ses objectifs et son utilité."
-            ),
-            "Structure": (
-                "Maîtriser le rôle, le contexte, la tâche, "
-                "les contraintes et le format."
-            ),
-            "Techniques": (
-                "Découvrir le Few-shot prompting et "
-                "la décomposition des tâches."
-            ),
-            "Amélioration": (
-                "Apprendre à tester, évaluer et améliorer "
-                "progressivement ses prompts."
-            ),
-        }
 
-        if result["level"] == "Débutant":
-            recommended = list(modules.keys())
+        level = result["level"]
+        modules = LESSONS[level]
 
-        elif result["level"] == "Intermédiaire":
-            recommended = result["weaknesses"] or [
-                "Techniques",
-                "Amélioration"
-            ]
+        recommended = modules
 
-        else:
-            recommended = result["weaknesses"] or [
-                "Techniques",
-                "Amélioration"
-            ]
+        for index, module in enumerate(recommended, start=1):
 
-        for index, theme in enumerate(recommended, start=1):
+            st.markdown(f"**Step {index} — {module['title']}**")
+            st.write(module["description"])
 
-            st.markdown(f"**Étape {index} — {theme}**")
-            st.write(modules[theme])
+            if st.button("Start lesson", key=f"lesson_{module['id']}"):
+                 st.session_state.selected_lesson = module["id"]
+                 st.rerun()
 
         st.info(
-            "Ce parcours est une première recommandation "
-            "basée sur le diagnostic. Il pourra évoluer "
-            "avec les résultats des exercices."
+            "This learning path is a first recommendation "
+            "based on your diagnostic. It may evolve "
+            "as you complete the exercises."
         )
 
         if st.button("Réinitialiser mon diagnostic"):
-
             st.session_state.diagnostic_answers = {}
             st.session_state.diagnostic_result = None
 
@@ -479,8 +616,31 @@ elif page == "🗺️ Mon parcours":
                     del st.session_state[key]
 
             st.rerun()
+        # ==========================================
+        # 8.1. AFFICHAGE DES LEÇONS
+        # ==========================================
 
+        selected_id = st.session_state.selected_lesson
 
+        if selected_id is not None:
+
+            selected_module = next(
+                (
+                    module
+                    for module in LESSONS[result["level"]]
+                    if module["id"] == selected_id
+                ),
+                None
+            )
+
+            if selected_module is not None:
+
+                st.divider()
+
+                render_nova_intro(
+                    selected_module,
+                    st.session_state.nova_voice
+                )
 # ==========================================
 # 9. TUTEUR IA
 # ==========================================
